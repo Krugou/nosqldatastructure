@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos DB Schema Migration Visualization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <style>
+        body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
+        canvas { display: block; }
+        #canvas-container { position: relative; height: 60vh; width: 100%; border-bottom: 1px solid #1e293b; }
+        .label-overlay { position: absolute; pointer-events: none; font-family: sans-serif; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- 3D Visualization Section -->
+    <div id="canvas-container">
+        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-4 rounded-lg border border-slate-700 backdrop-blur-sm">
+            <h1 class="text-xl font-bold text-sky-400">Schema Evolution in Motion</h1>
+            <p class="text-sm text-slate-400">Visualizing the transition from <span class="text-orange-400">"name"</span> to <span class="text-emerald-400">"firstname + surname"</span></p>
+            <div class="mt-2 flex gap-4 text-xs">
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> Legacy</span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> Migrated</span>
+            </div>
+        </div>
+        <div id="three-canvas"></div>
+    </div>
+
+    <!-- Content Section -->
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        
+        <header class="mb-12 border-l-4 border-sky-500 pl-6">
+            <h2 class="text-4xl font-extrabold tracking-tight text-white mb-2">Azure Cosmos DB Migration Strategy</h2>
+            <p class="text-lg text-slate-400">Scaling schema changes in NoSQL environments without downtime.</p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                <h3 class="text-orange-400 font-mono text-sm mb-4 uppercase tracking-widest">Legacy Structure (v1)</h3>
+                <pre class="bg-slate-950 p-4 rounded text-sm text-slate-300">
+{
+  "id": "user_101",
+  "name": "Jane Smith",
+  "type": "user",
+  "version": 1
+}</pre>
+                <p class="mt-4 text-sm text-slate-400">A monolithic string field that lacks granularity, making sorting or filtering by last name expensive and complex.</p>
+            </div>
+            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                <h3 class="text-emerald-400 font-mono text-sm mb-4 uppercase tracking-widest">Target Structure (v2)</h3>
+                <pre class="bg-slate-950 p-4 rounded text-sm text-slate-300">
+{
+  "id": "user_101",
+  "firstname": "Jane",
+  "surname": "Smith",
+  "type": "user",
+  "version": 2
+}</pre>
+                <p class="mt-4 text-sm text-slate-400">Decomposed fields allowing for efficient indexing, better searchability, and alignment with modern identity standards.</p>
+            </div>
+        </section>
+
+        <article class="prose prose-invert prose-sky max-w-none">
+            <h2 class="text-2xl font-bold text-white mb-6">The Challenge of Production Migration</h2>
+            <p class="text-slate-300 leading-relaxed">
+                In a globally distributed NoSQL database like Cosmos DB, you often face a "trilemma": you have <strong>massive data volume</strong>, <strong>high request load</strong>, and <strong>limited write throughput (RU/s)</strong>. Applying a "big bang" update is rarely feasible because:
+            </p>
+            <ul class="list-disc pl-6 space-y-3 text-slate-300">
+                <li>Locking or updating millions of records simultaneously would spike RU consumption and throttle active users.</li>
+                <li>Limited database access often prevents direct DB-level scripts in restrictive enterprise environments.</li>
+                <li>Application code expects a specific structure; breaking that expectation results in immediate downtime.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-white mt-12 mb-6">Best Practices & Strategies</h2>
+            
+            <div class="space-y-8">
+                <div class="flex gap-4">
+                    <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">1</div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white">Schema-on-Read (Lazy Migration)</h4>
+                        <p class="text-slate-400">Update your Data Access Layer (DAL) to be polymorphic. When a document is read, the application checks for the existence of <code>firstname</code>. If missing, it parses the <code>name</code> field on-the-fly. This ensures the app stays functional regardless of the underlying data state.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">2</div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white">Background Migration via Change Feed</h4>
+                        <p class="text-slate-400">Leverage the <strong>Cosmos DB Change Feed</strong>. A microservice or Azure Function listens to all changes. As documents are touched by users (or via a "touch" script), the Change Feed triggers a logic block that converts the document to v2 and writes it back. This spreads the RU cost over time.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">3</div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white">The "Dual Write" Window</h4>
+                        <p class="text-slate-400">During the transition phase, the application writes <em>both</em> formats (or the new format with a version flag). Once the background migration tool completes its pass over the entire collection, the legacy code paths can be safely decommissioned.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <footer class="mt-20 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+            Architectural visualization for Azure Cosmos DB Migration Scenarios.
+        </footer>
+    </main>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // Scene Setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0f172a);
+        
+        const container = document.getElementById('three-canvas');
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || (window.innerHeight * 0.6);
+        
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        camera.position.set(0, 5, 15);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0x38bdf8, 2, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        const gridHelper = new THREE.GridHelper(20, 20, 0x334155, 0x1e293b);
+        scene.add(gridHelper);
+
+        // Geometries
+        const sphereGeo = new THREE.SphereGeometry(0.5, 32, 32);
+        const cubeGeo = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+        
+        const legacyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 0.2 });
+        const targetMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.2 });
+
+        const records = [];
+        const numRecords = 40;
+
+        // Create initial legacy records
+        for (let i = 0; i < numRecords; i++) {
+            const mesh = new THREE.Mesh(sphereGeo, legacyMat.clone());
+            resetRecord(mesh);
+            // Stagger entry
+            mesh.position.x = -15 - (Math.random() * 20);
+            scene.add(mesh);
+            records.push({
+                mesh: mesh,
+                state: 'legacy', // 'legacy', 'transforming', 'migrated'
+                speed: 0.05 + Math.random() * 0.1
+            });
+        }
+
+        function resetRecord(mesh) {
+            mesh.position.x = -15;
+            mesh.position.y = 0.5;
+            mesh.position.z = (Math.random() - 0.5) * 10;
+            mesh.geometry = sphereGeo;
+            mesh.material.color.set(0xf97316);
+            mesh.material.emissive.set(0xf97316);
+            mesh.scale.set(1, 1, 1);
+        }
+
+        // Migration Gate Visual
+        const gateGeo = new THREE.BoxGeometry(0.2, 4, 12);
+        const gateMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, wireframe: true });
+        const gate = new THREE.Mesh(gateGeo, gateMat);
+        gate.position.x = 0;
+        gate.position.y = 2;
+        scene.add(gate);
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            records.forEach(record => {
+                const mesh = record.mesh;
+                mesh.position.x += record.speed;
+
+                // Simple rotation
+                mesh.rotation.y += 0.02;
+
+                // Transition Logic at Gate (x = 0)
+                if (mesh.position.x > -1 && mesh.position.x < 1 && record.state === 'legacy') {
+                    record.state = 'transforming';
+                    mesh.material.color.set(0x38bdf8); // Blue glow during transition
+                }
+
+                if (mesh.position.x > 0 && record.state === 'transforming') {
+                    record.state = 'migrated';
+                    mesh.geometry = cubeGeo; // Change shape
+                    mesh.material.color.set(0x10b981); // Green for migrated
+                    mesh.material.emissive.set(0x10b981);
+                }
+
+                // Recycle records
+                if (mesh.position.x > 15) {
+                    record.state = 'legacy';
+                    resetRecord(mesh);
+                }
+            });
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
