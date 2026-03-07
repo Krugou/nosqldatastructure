@@ -14,9 +14,62 @@
         }
     </script>
     <style>
-        body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --inset: #020617;
+            --highlight: rgba(255, 255, 255, 0.05);
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+        body { 
+            margin: 0; 
+            overflow-x: hidden; 
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc; 
+        }
         canvas { display: block; }
-        #canvas-container { position: relative; height: 65vh; width: 100%; border-bottom: 1px solid #1e293b; }
+        
+        #canvas-container { 
+            position: relative; 
+            height: 65vh; 
+            width: 100%; 
+            border-bottom: 4px solid #020617;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5);
+            background: #000;
+        }
+
+        .skeuo-panel {
+            background: var(--panel);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            box-shadow: 
+                0 10px 25px -5px var(--shadow),
+                inset 0 1px 1px var(--highlight);
+        }
+
+        .skeuo-inset {
+            background: var(--inset);
+            border-radius: 0.75rem;
+            box-shadow: 
+                inset 0 2px 8px rgba(0,0,0,0.8),
+                0 1px 1px var(--highlight);
+        }
+
+        .skeuo-button {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            border: 1px solid #0f172a;
+            box-shadow: 
+                0 4px 6px -1px rgba(0,0,0,0.4),
+                inset 0 1px 1px rgba(255,255,255,0.1);
+            transition: all 0.1s ease;
+        }
+        .skeuo-button:active {
+            transform: translateY(1px);
+            box-shadow: 
+                0 1px 2px rgba(0,0,0,0.4),
+                inset 0 2px 4px rgba(0,0,0,0.4);
+        }
+
         .lang-fi [data-lang="en"] { display: none; }
         .lang-en [data-lang="fi"] { display: none; }
     </style>
@@ -25,128 +78,118 @@
 
     <!-- 3D Visualization Section -->
     <div id="canvas-container">
-        <div class="absolute top-4 right-4 z-20 flex gap-2">
-            <button id="lang-toggle" onclick="toggleLanguage()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg border border-slate-700">
+        <div class="absolute top-6 right-6 z-20 flex gap-4">
+            <button id="lang-toggle" onclick="toggleLanguage()" class="skeuo-button text-white text-xs font-bold py-2.5 px-6 rounded-full">
                 <span data-lang="en">Suomeksi</span>
                 <span data-lang="fi">In English</span>
             </button>
-            <a href="index.html" class="ml-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg flex items-center gap-2">
+            <a href="index.html" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-6 rounded-full transition-all shadow-[0_4px_10px_rgba(2,132,199,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] flex items-center gap-2 border border-sky-700">
                 <span data-lang="en">Technical Guide</span>
                 <span data-lang="fi">Tekninen opas</span>
                 <span>&rarr;</span>
             </a>
         </div>
-        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-6 rounded-lg border border-slate-700 backdrop-blur-sm max-w-sm pointer-events-none">
-            <h1 class="text-xl font-bold text-sky-400">
+        <div class="absolute top-6 left-6 z-10 skeuo-panel p-6 backdrop-blur-md max-w-sm pointer-events-none">
+            <h1 class="text-xl font-black text-sky-400 uppercase tracking-tighter italic">
                 <span data-lang="en">The Shape Sorter</span>
-                <span data-lang="fi">Palikkalaatikko-ongelma</span>
+                <span data-lang="fi">Palikkalaatikko</span>
             </h1>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-                <span data-lang="en">Watch how <span class="text-orange-400 font-semibold">Old Clunky Data</span> can't fit into <span class="text-emerald-400 font-semibold">New Smart Slots</span> until it is reorganized.</span>
-                <span data-lang="fi">Katso kuinka <span class="text-orange-400 font-semibold">Vanha kankea tieto</span> ei sovi <span class="text-emerald-400 font-semibold">Uusiin fiksuihin lokeroihin</span> ennen kuin se järjestetään uudelleen.</span>
+            <div class="w-12 h-1 bg-sky-500/50 my-2 rounded-full"></div>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
+                <span data-lang="en">Watch how <span class="text-orange-400">Old Data</span> can't fit into <span class="text-emerald-400">New Slots</span>.</span>
+                <span data-lang="fi">Katso kuinka <span class="text-orange-400">Vanha tieto</span> ei sovi <span class="text-emerald-400">Uusiin lokeroihin</span>.</span>
             </p>
         </div>
         <div id="three-canvas" class="w-full h-full"></div>
     </div>
 
     <!-- Content Section -->
-    <main class="max-w-4xl mx-auto px-6 py-16">
+    <main class="max-w-5xl mx-auto px-8 py-16">
         
         <header class="mb-16 text-center">
-            <h2 class="text-4xl font-extrabold text-white mb-4">
+            <h2 class="text-4xl font-black text-white mb-4 uppercase italic tracking-tighter">
                 <span data-lang="en">The "Address Book" Problem</span>
                 <span data-lang="fi">"Osoitekirja ja kadonnut tieto"</span>
             </h2>
-            <p class="text-xl text-slate-400 max-w-2xl mx-auto italic">
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto italic font-medium">
                 <span data-lang="en">How do you reorganize a billion-page book while people are still trying to read it?</span>
                 <span data-lang="fi">Kuinka järjestät miljoonan sivun opuksen uusiksi, kun lukijoilla on "kiire kuin kukkopojalla"?</span>
             </p>
         </header>
 
         <section class="grid md:grid-cols-2 gap-12 mb-20">
-            <div class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-orange-500/50 transition-colors">
-                <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mb-6">
-                    <span class="text-2xl">📦</span>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-4">
-                    <span data-lang="en">The Old Way: "Full Name"</span>
-                    <span data-lang="fi">Vanha liitto: "Koko nimi yhdellä rivillä"</span>
+            <div class="skeuo-panel p-10 hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 skeuo-button rounded-2xl flex items-center justify-center mb-8 text-2xl">📦</div>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase tracking-tight italic">
+                    <span data-lang="en">The Old Way</span>
+                    <span data-lang="fi">Vanha liitto</span>
                 </h3>
-                <p class="text-slate-400 leading-relaxed">
-                    <span data-lang="en">Imagine a drawer full of files where names are written like <strong>"John Jacob Smith"</strong>. If you want to find everyone with the last name <strong>"Smith"</strong>, you have to read every single folder from start to finish. It's slow and frustrating.</span>
-                    <span data-lang="fi">Kuvittele arkisto, jossa kaikki nimet on kirjoitettu yhteen putkeen. Jos etsit tiettyä sukunimeä, joudut käymään läpi jokaisen lapun. Se on "työtä kuin muurahaisella" – hidasta ja hermoja raastavaa.</span>
+                <p class="text-slate-400 leading-relaxed font-medium">
+                    <span data-lang="en">Imagine a drawer full of files where names are written in one long line. If you want to find a last name, you have to read every folder. It's slow and frustrating.</span>
+                    <span data-lang="fi">Kuvittele arkisto, jossa kaikki nimet on kirjoitettu yhteen putkeen. Sukunimen löytäminen on hidasta ja hermoja raastavaa.</span>
                 </p>
             </div>
-            <div class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500/50 transition-colors">
-                <div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center mb-6">
-                    <span class="text-2xl">🗂️</span>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-4">
-                    <span data-lang="en">The New Way: "First & Last"</span>
-                    <span data-lang="fi">Uusi aika: "Etu- ja sukunimi erikseen"</span>
+            <div class="skeuo-panel p-10 hover:-translate-y-1 transition-transform">
+                <div class="w-14 h-14 skeuo-button rounded-2xl flex items-center justify-center mb-8 text-2xl">🗂️</div>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase tracking-tight italic">
+                    <span data-lang="en">The New Way</span>
+                    <span data-lang="fi">Uusi aika</span>
                 </h3>
-                <p class="text-slate-400 leading-relaxed">
-                    <span data-lang="en">Now imagine splitting that label into two boxes: <strong>First Name</strong> and <strong>Last Name</strong>. Finding all the "Smiths" is now instant. The data is smarter, faster, and much more useful for the business.</span>
-                    <span data-lang="fi">Nyt nimet on jaettu omiin lokeroihinsa. Sukunimen löytäminen on salamannopeaa. Kyllä nyt kelpaa, on "palaset kohdallaan kuin palapelissä" ja homma rokkaa!</span>
+                <p class="text-slate-400 leading-relaxed font-medium">
+                    <span data-lang="en">Now imagine splitting that label into two boxes. Finding a person is now instant. The data is smarter, faster, and much more useful.</span>
+                    <span data-lang="fi">Nyt nimet on jaettu omiin lokeroihinsa. Sukunimen löytäminen on salamannopeaa ja homma rokkaa!</span>
                 </p>
             </div>
         </section>
 
-        <article class="space-y-16">
-            <div>
-                <h3 class="text-2xl font-bold text-sky-400 mb-6 flex items-center gap-3">
-                    <span class="bg-sky-500/10 p-2 rounded-lg">🚧</span>
-                    <span data-lang="en">Why can't we just fix it all at once?</span>
-                    <span data-lang="fi">Miksi ei laiteta kaikkea kerralla kuntoon?</span>
+        <article class="skeuo-panel p-10 space-y-16">
+            <div class="text-center max-w-3xl mx-auto">
+                <h3 class="text-3xl font-black text-sky-400 mb-8 uppercase italic tracking-tighter">
+                    <span data-lang="en">Why not fix it all at once?</span>
+                    <span data-lang="fi">Miksi ei laiteta kerralla kuntoon?</span>
                 </h3>
-                <p class="text-slate-300 text-lg leading-relaxed">
-                    <span data-lang="en">If we have millions of users, "fixing it all at once" is like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system, and we can't afford to slow it down for our customers.</span>
-                    <span data-lang="fi">Kun käyttäjiä on miljoonia, remontti on kuin "vaihtaisi renkaita liikkuvasta autosta". Ei voida vetää piuhoja seinästä, eikä kukaan halua odotella, kun "kello käy eikä kukaan pysäytä".</span>
-                </p>
+                <div class="skeuo-inset p-8 text-slate-300 text-lg leading-relaxed font-medium">
+                    <span data-lang="en">If we have millions of users, it's like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system for our customers.</span>
+                    <span data-lang="fi">Kun käyttäjiä on miljoonia, remontti on kuin "vaihtaisi renkaita liikkuvasta autosta". Ei voida vetää piuhoja seinästä.</span>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">
-                        <span data-lang="en">1. The "Translator"</span>
-                        <span data-lang="fi">1. "Kielenkääntäjä"</span>
-                    </h4>
-                    <p class="text-sm text-slate-400">
-                        <span data-lang="en">We teach our apps to be bilingual. If they see an old "monolithic" name, they automatically translate it into the new format in their head so the user never sees a mistake.</span>
-                        <span data-lang="fi">Opetetaan sovellus ymmärtämään kumpaakin tapaa. Se on "monitaituri" – jos se näkee vanhan nimen, se kääntää sen lennosta uudeksi ilman että kukaan huomaa mitään.</span>
+                <div class="skeuo-panel p-8">
+                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400 mb-4">1</div>
+                    <h4 class="text-white font-bold uppercase text-xs mb-3 tracking-widest">The "Translator"</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">We teach our apps to understand both. They translate old names into the new format instantly in their heads.</span>
+                        <span data-lang="fi">Opetetaan sovellus ymmärtämään kumpaakin tapaa. Se kääntää nimet lennosta ilman katkoja.</span>
                     </p>
                 </div>
-                <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">
-                        <span data-lang="en">2. The "Background Workers"</span>
-                        <span data-lang="fi">2. "Yötyöläiset"</span>
-                    </h4>
-                    <p class="text-sm text-slate-400">
-                        <span data-lang="en">While everyone is busy using the app, we have "robots" working behind the scenes. Every time a record is touched, the robot quietly updates the label to the new version.</span>
-                        <span data-lang="fi">Sillä aikaa kun ihmiset käyttävät palvelua, meillä on "ahkerat robotit" työssä taustalla. "Hiljaa hyvää tulee" – jokainen tieto päivittyy kuin itsestään ajan kanssa.</span>
+                <div class="skeuo-panel p-8">
+                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400 mb-4">2</div>
+                    <h4 class="text-white font-bold uppercase text-xs mb-3 tracking-widest">The "Robots"</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">While everyone uses the app, "robots" work behind the scenes. Every time a record is touched, it gets updated quietly.</span>
+                        <span data-lang="fi">Meillä on "ahkerat robotit" työssä taustalla. "Hiljaa hyvää tulee" – tiedot päivittyvät ajan kanssa.</span>
                     </p>
                 </div>
-                <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">
-                        <span data-lang="en">3. No Downtime</span>
-                        <span data-lang="fi">3. Ei katkoja</span>
-                    </h4>
-                    <p class="text-sm text-slate-400">
-                        <span data-lang="en">By doing this slowly and carefully, we improve the entire system without ever hitting a "maintenance" screen or causing a glitch for our users.</span>
-                        <span data-lang="fi">Näin homma etenee vakaasti kuin "juna raiteillaan". Ei tule katkoja, eikä kukaan joudu "huutamaan kuin syötävä" kesken kaiken.</span>
+                <div class="skeuo-panel p-8">
+                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400 mb-4">3</div>
+                    <h4 class="text-white font-bold uppercase text-xs mb-3 tracking-widest">No Downtime</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">By doing this carefully, we improve everything without ever hitting a "maintenance" screen.</span>
+                        <span data-lang="fi">Näin homma etenee vakaasti kuin "juna raiteillaan". Ei tule katkoja eikä kiukkua.</span>
                     </p>
                 </div>
             </div>
         </article>
 
-        <footer class="mt-24 pt-8 border-t border-slate-800 flex justify-between items-center text-slate-500 text-sm">
+        <footer class="mt-24 pt-8 border-t-2 border-slate-800 flex justify-between items-center text-slate-500 text-xs font-bold uppercase tracking-widest">
             <p>
-                <span data-lang="en">Data Strategy for Everyone</span>
-                <span data-lang="fi">Tietostrategiaa kaikille kielellä jota ymmärtää</span>
+                <span data-lang="en">Data Strategy Simplified</span>
+                <span data-lang="fi">Tietostrategiaa kaikille</span>
             </p>
-            <a href="index.html" class="text-sky-400 hover:underline">
-                <span data-lang="en">Switch to Technical Version &rarr;</span>
-                <span data-lang="fi">Siirry tekniseen oppaaseen &rarr;</span>
+            <a href="index.html" class="text-sky-400 hover:text-sky-300 transition-colors">
+                <span data-lang="en">Technical Version &rarr;</span>
+                <span data-lang="fi">Tekninen opas &rarr;</span>
             </a>
         </footer>
     </main>
@@ -168,17 +211,18 @@
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        // Scene Setup
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x0f172a);
+        scene.background = new THREE.Color(0x020617);
         const container = document.getElementById('three-canvas');
         const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
-        camera.position.set(10, 8, 15);
+        camera.position.set(12, 10, 18);
         camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(renderer.domElement);
 
         const controls = new OrbitControls(camera, renderer.domElement);
@@ -186,92 +230,97 @@
         controls.enableZoom = false;
         controls.enablePan = false;
 
-        // Lighting
-        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
-        dirLight.position.set(5, 10, 5);
-        scene.add(dirLight);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+        const mainLight = new THREE.SpotLight(0xffffff, 1.5);
+        mainLight.position.set(10, 20, 10);
+        mainLight.castShadow = true;
+        scene.add(mainLight);
 
-        // Materials
-        const oldMat = new THREE.MeshStandardMaterial({ color: 0xf97316 }); // Orange
-        const newMat = new THREE.MeshStandardMaterial({ color: 0x10b981 }); // Green
-        const slotMat = new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.5 });
-        const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+        const floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(100, 100),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.1, metalness: 0.5 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -3;
+        floor.receiveShadow = true;
+        scene.add(floor);
 
-        // Wall with Slots
+        const oldMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3, metalness: 0.2 });
+        const newMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.3, metalness: 0.2 });
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.2, metalness: 0.8 });
+        const slotMat = new THREE.MeshBasicMaterial({ color: 0x020617 });
+
         const wallGroup = new THREE.Group();
         scene.add(wallGroup);
-
-        const wallBase = new THREE.Mesh(new THREE.BoxGeometry(0.5, 6, 10), wallMat);
-        wallBase.position.x = 0;
+        const wallBase = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
+        wallBase.castShadow = true;
+        wallBase.receiveShadow = true;
         wallGroup.add(wallBase);
 
-        // Slots
-        const oldSlot = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 3.2), slotMat);
+        const oldSlot = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 3.2), slotMat);
         oldSlot.position.set(0, 0, 0);
         wallGroup.add(oldSlot);
 
-        const newSlot1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 1.5), slotMat);
+        const newSlot1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.5), slotMat);
         newSlot1.position.set(0, 0, -1);
         newSlot1.visible = false;
         wallGroup.add(newSlot1);
 
-        const newSlot2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 1.5), slotMat);
+        const newSlot2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.5), slotMat);
         newSlot2.position.set(0, 0, 1);
         newSlot2.visible = false;
         wallGroup.add(newSlot2);
 
-        // Labels for Slots
-        function createLabel(text, size = 0.5) {
+        function createLabel(text) {
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = 256;
             canvas.height = 64;
-            ctx.fillStyle = 'white';
-            ctx.font = 'Bold 40px Arial';
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'Bold 48px Arial';
             ctx.textAlign = 'center';
-            ctx.fillText(text, 128, 45);
+            ctx.fillText(text, 128, 48);
             const tex = new THREE.CanvasTexture(canvas);
             const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-            const geo = new THREE.PlaneGeometry(2, 0.5);
+            const geo = new THREE.PlaneGeometry(2.5, 0.6);
             return new THREE.Mesh(geo, mat);
         }
 
         const labelOld = createLabel("NAME");
-        labelOld.position.set(0.3, 1.5, 0);
+        labelOld.position.set(0.6, 1.8, 0);
         labelOld.rotation.y = Math.PI / 2;
         wallGroup.add(labelOld);
 
         const labelFirst = createLabel("FIRST");
-        labelFirst.position.set(0.3, 1.5, -1);
+        labelFirst.position.set(0.6, 1.8, -1);
         labelFirst.rotation.y = Math.PI / 2;
         labelFirst.visible = false;
         wallGroup.add(labelFirst);
 
         const labelLast = createLabel("LAST");
-        labelLast.position.set(0.3, 1.5, 1);
+        labelLast.position.set(0.6, 1.8, 1);
         labelLast.rotation.y = Math.PI / 2;
         labelLast.visible = false;
         wallGroup.add(labelLast);
 
-        // The Data (Big Box)
-        const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 3), oldMat);
-        bigBox.position.set(8, 0, 0);
+        const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 3), oldMat);
+        bigBox.position.set(10, 0, 0);
+        bigBox.castShadow = true;
         scene.add(bigBox);
 
-        // Small Boxes
-        const smallBox1 = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 1.4), newMat);
-        smallBox1.position.set(8, 0, -1);
+        const smallBox1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
+        smallBox1.position.set(10, 0, -1);
         smallBox1.visible = false;
+        smallBox1.castShadow = true;
         scene.add(smallBox1);
 
-        const smallBox2 = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 1.4), newMat);
-        smallBox2.position.set(8, 0, 1);
+        const smallBox2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
+        smallBox2.position.set(10, 0, 1);
         smallBox2.visible = false;
+        smallBox2.castShadow = true;
         scene.add(smallBox2);
 
-        // State Machine
-        let state = 'old-fit'; // old-fit, change-slots, mismatch, split, new-fit
+        let state = 'old-fit'; 
         let timer = 0;
 
         function animate() {
@@ -279,16 +328,13 @@
             timer += 0.01;
 
             if (state === 'old-fit') {
-                bigBox.position.x -= 0.05;
-                if (bigBox.position.x < -4) {
-                    state = 'change-slots';
+                bigBox.position.x -= 0.08;
+                if (bigBox.position.x < -6) {
+                    state = 'reset-for-fail';
                     timer = 0;
                 }
-            } else if (state === 'change-slots') {
-                // Reset big box
-                bigBox.position.x = 8;
-                bigBox.visible = true;
-                // Swap slots
+            } else if (state === 'reset-for-fail') {
+                bigBox.position.x = 10;
                 oldSlot.visible = false;
                 labelOld.visible = false;
                 newSlot1.visible = true;
@@ -297,12 +343,10 @@
                 labelLast.visible = true;
                 state = 'mismatch';
             } else if (state === 'mismatch') {
-                bigBox.position.x -= 0.05;
-                // Hit the wall
-                if (bigBox.position.x < 1.5) {
-                    bigBox.position.x = 1.5;
-                    // Shake
-                    bigBox.position.z = Math.sin(timer * 50) * 0.1;
+                bigBox.position.x -= 0.08;
+                if (bigBox.position.x < 1.8) {
+                    bigBox.position.x = 1.8;
+                    bigBox.position.z = Math.sin(timer * 60) * 0.15;
                     if (timer > 2) {
                         state = 'split';
                         timer = 0;
@@ -312,19 +356,18 @@
                 bigBox.visible = false;
                 smallBox1.visible = true;
                 smallBox2.visible = true;
-                smallBox1.position.x = bigBox.position.x;
-                smallBox2.position.x = bigBox.position.x;
+                smallBox1.position.x = 1.8;
+                smallBox2.position.x = 1.8;
                 state = 'new-fit';
             } else if (state === 'new-fit') {
-                smallBox1.position.x -= 0.05;
-                smallBox2.position.x -= 0.05;
-                if (smallBox1.position.x < -4) {
-                    // Loop back
-                    state = 'reset';
+                smallBox1.position.x -= 0.08;
+                smallBox2.position.x -= 0.08;
+                if (smallBox1.position.x < -6) {
+                    state = 'loop-reset';
                     timer = 0;
                 }
-            } else if (state === 'reset') {
-                if (timer > 1) {
+            } else if (state === 'loop-reset') {
+                if (timer > 1.5) {
                     oldSlot.visible = true;
                     labelOld.visible = true;
                     newSlot1.visible = false;
@@ -332,7 +375,7 @@
                     labelFirst.visible = false;
                     labelLast.visible = false;
                     bigBox.visible = true;
-                    bigBox.position.set(8, 0, 0);
+                    bigBox.position.set(10, 0, 0);
                     smallBox1.visible = false;
                     smallBox2.visible = false;
                     state = 'old-fit';
