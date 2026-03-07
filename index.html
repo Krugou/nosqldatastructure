@@ -128,7 +128,7 @@
         </section>
 
         <!-- Technical Content -->
-        <header class="skeuo-panel p-10 border-l-8 border-l-sky-500">
+        <header class="skeuo-panel p-10 border-l-8 border-l-sky-500 space-y-6">
             <h2 class="text-4xl font-black tracking-tighter text-white mb-4 uppercase italic">
                 <span data-lang="en">Migration Strategy</span>
                 <span data-lang="fi">Migraatiostrategia</span>
@@ -137,11 +137,25 @@
                 <span data-lang="en">Scaling schema changes in NoSQL environments without downtime.</span>
                 <span data-lang="fi">Skaalattavat skeemamuutokset ilman, että homma menee ihan "päin prinkkalaa".</span>
             </p>
+            <div class="skeuo-inset p-6 text-slate-300 leading-relaxed space-y-4">
+                <p>
+                    <span data-lang="en">In Azure Cosmos DB, documents are stored without a rigid schema. This flexibility is powerful, but it creates a real challenge when your data model needs to evolve. Imagine you have thousands of user records that store a person's full name in a single <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">name</code> field (e.g., "Jane Smith"). Now, your application needs separate <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">firstname</code> and <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">surname</code> fields for better sorting, searching, and personalization.</span>
+                    <span data-lang="fi">Azure Cosmos DB:ssä dokumentteja tallennetaan ilman jäykkää skeemaa. Tämä joustavuus on voimavara, mutta se luo todellisen haasteen kun tietomallisi täytyy kehittyä. Kuvittele, että sinulla on tuhansia käyttäjätietueita, joissa henkilön koko nimi on yhdessä <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">name</code>-kentässä (esim. "Jane Smith"). Nyt sovelluksesi tarvitsee erilliset <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">firstname</code> ja <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">surname</code> kentät parempaa lajittelua, hakua ja personointia varten.</span>
+                </p>
+                <p>
+                    <span data-lang="en">You can't just shut down the database and rewrite everything — users are actively depending on it. This page demonstrates the strategies for performing this migration <strong class="text-white">live, without any downtime</strong>, using real Cosmos DB patterns.</span>
+                    <span data-lang="fi">Et voi vain sammuttaa tietokantaa ja kirjoittaa kaikkea uudelleen — käyttäjät ovat aktiivisesti riippuvaisia siitä. Tämä sivu esittelee strategiat tämän migraation suorittamiseen <strong class="text-white">käynnissä, ilman käyttökatkoja</strong>, käyttäen oikeita Cosmos DB -malleja.</span>
+                </p>
+            </div>
         </header>
 
         <section class="grid md:grid-cols-2 gap-10">
-            <div class="skeuo-panel p-8">
-                <h3 class="text-orange-400 font-black text-sm uppercase tracking-widest mb-6">Legacy (v1)</h3>
+            <div class="skeuo-panel p-8 space-y-4">
+                <h3 class="text-orange-400 font-black text-sm uppercase tracking-widest mb-2">Legacy (v1)</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    <span data-lang="en">The original document stores the full name as a single string. Simple, but impossible to sort by last name or personalize greetings.</span>
+                    <span data-lang="fi">Alkuperäinen dokumentti tallentaa koko nimen yhtenä merkkijonona. Yksinkertainen, mutta sukunimen perusteella lajittelu tai henkilökohtainen tervehdys on mahdotonta.</span>
+                </p>
                 <div class="skeuo-inset p-6 font-mono text-sm text-emerald-400/80">
 <pre>{
   "id": "user_101",
@@ -150,8 +164,12 @@
 }</pre>
                 </div>
             </div>
-            <div class="skeuo-panel p-8">
-                <h3 class="text-emerald-400 font-black text-sm uppercase tracking-widest mb-6">Target (v2)</h3>
+            <div class="skeuo-panel p-8 space-y-4">
+                <h3 class="text-emerald-400 font-black text-sm uppercase tracking-widest mb-2">Target (v2)</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    <span data-lang="en">The migrated document splits the name into discrete fields. Now the app can search, sort, and display names independently.</span>
+                    <span data-lang="fi">Siirretty dokumentti jakaa nimen erillisiin kenttiin. Nyt sovellus voi hakea, lajitella ja näyttää nimiä itsenäisesti.</span>
+                </p>
                 <div class="skeuo-inset p-6 font-mono text-sm text-emerald-400">
 <pre>{
   "id": "user_101",
@@ -181,8 +199,8 @@
                         <span data-lang="fi">Valtava Datamäärä</span>
                     </h4>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Reorganizing thousands of records takes time and precision.</span>
-                        <span data-lang="fi">Tuhansien tietueiden uudelleenjärjestely vaatii aikaa ja tarkkuutta.</span>
+                        <span data-lang="en">Reorganizing thousands of records takes time and precision. Each document must be read, parsed, transformed, and written back — and every operation costs Request Units (RU/s).</span>
+                        <span data-lang="fi">Tuhansien tietueiden uudelleenjärjestely vaatii aikaa ja tarkkuutta. Jokainen dokumentti täytyy lukea, jäsentää, muuntaa ja kirjoittaa takaisin — ja jokainen operaatio kuluttaa pyyntöyksiköitä (RU/s).</span>
                     </p>
                 </div>
                 <div class="skeuo-inset p-6 space-y-3 border-t-2 border-t-orange-500/50">
@@ -191,8 +209,8 @@
                         <span data-lang="fi">Korkea Käyttöaste</span>
                     </h4>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Active users cannot experience slowdowns or maintenance screens.</span>
-                        <span data-lang="fi">Aktiiviset käyttäjät eivät voi kärsiä hitauksista tai huoltokatkoista.</span>
+                        <span data-lang="en">Active users cannot experience slowdowns or maintenance screens. The database serves live traffic 24/7, so any migration must run silently in the background without affecting read or write performance.</span>
+                        <span data-lang="fi">Aktiiviset käyttäjät eivät voi kärsiä hitauksista tai huoltokatkoista. Tietokanta palvelee liikennettä 24/7, joten migraation on tapahduttava hiljaa taustalla vaikuttamatta luku- tai kirjoitussuorituskykyyn.</span>
                     </p>
                 </div>
                 <div class="skeuo-inset p-6 space-y-3 border-t-2 border-t-orange-500/50">
@@ -201,8 +219,8 @@
                         <span data-lang="fi">Rajallinen Kapasiteetti (RU/s)</span>
                     </h4>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Updates must be throttled to avoid spiking database costs.</span>
-                        <span data-lang="fi">Päivityksiä on hidastettava, jotteivät tietokantakustannukset räjähdä.</span>
+                        <span data-lang="en">Updates must be throttled to avoid spiking database costs. Cosmos DB charges per operation, so a bulk migration without rate-limiting could cause a massive, unexpected bill or trigger HTTP 429 (Too Many Requests) throttling.</span>
+                        <span data-lang="fi">Päivityksiä on hidastettava, jotteivät tietokantakustannukset räjähdä. Cosmos DB veloittaa operaatiokohtaisesti, joten hallitsematon massamigraatio voi aiheuttaa valtavan yllätylaskun tai laukaista HTTP 429 -rajoituksen.</span>
                     </p>
                 </div>
             </div>
@@ -220,9 +238,9 @@
                         <span data-lang="en">Schema-on-Read</span>
                         <span data-lang="fi">Skeema Luettaessa</span>
                     </h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">
-                        <span data-lang="en">Update DAL to handle both versions. Parse 'name' if 'firstname' is missing.</span>
-                        <span data-lang="fi">Päivitä DAL tukemaan molempia versioita. Jäsennä 'name' jos 'firstname' puuttuu.</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">Update the Data Access Layer (DAL) to handle both versions simultaneously. When reading a document, check if <code class="text-sky-400">firstname</code> exists. If not, parse the legacy <code class="text-sky-400">name</code> field on-the-fly. This way, old and new records coexist peacefully — no migration downtime required.</span>
+                        <span data-lang="fi">Päivitä tiedonkäsittelykerros (DAL) käsittelemään molempia versioita samanaikaisesti. Dokumenttia luettaessa tarkista, onko <code class="text-sky-400">firstname</code> olemassa. Jos ei, jäsennä vanha <code class="text-sky-400">name</code>-kenttä lennossa. Näin vanhat ja uudet tietueet elävät rauhassa rinnakkain — mitään seisokkia ei tarvita.</span>
                     </p>
                 </div>
                 <div class="skeuo-inset p-6 space-y-3 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]">
@@ -231,13 +249,13 @@
                         <span data-lang="en">Change Feed</span>
                         <span data-lang="fi">Muutosvirta</span>
                     </h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed italic mb-1 text-emerald-400/70 block">
+                    <p class="text-xs text-slate-400 leading-relaxed italic mb-1 text-emerald-400/70 block">
                         <span data-lang="en">"Slow and steady wins the race"</span>
                         <span data-lang="fi">"Hiljaa hyvää tulee"</span>
                     </p>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">
-                        <span data-lang="en">Background process listens to updates and migrates records to v2 on-the-fly.</span>
-                        <span data-lang="fi">Taustaprosessi kuuntelee päivityksiä ja muuntaa tietueet v2-muotoon lennossa.</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">The Cosmos DB Change Feed is a persistent, ordered log of every modification. A background Azure Function listens to this feed and automatically rewrites each v1 document into v2 format. It runs continuously in the background — users never notice a thing.</span>
+                        <span data-lang="fi">Cosmos DB:n muutosvirta on pysyvä, järjestetty loki jokaisesta muutoksesta. Taustalla toimiva Azure Function kuuntelee tätä virtaa ja kirjoittaa automaattisesti jokaisen v1-dokumentin v2-muotoon. Se pyörii jatkuvasti taustalla — käyttäjät eivät huomaa mitään.</span>
                     </p>
                 </div>
                 <div class="skeuo-inset p-6 space-y-3 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]">
@@ -246,11 +264,41 @@
                         <span data-lang="en">Dual Write</span>
                         <span data-lang="fi">Kaksoiskirjoitus</span>
                     </h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">
-                        <span data-lang="en">Temporarily write to both fields until migration is confirmed complete.</span>
-                        <span data-lang="fi">Kirjoita hetkellisesti molempiin kenttiin, kunnes siirtymä on varmasti valmis.</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">During the transition period, the application writes both <code class="text-sky-400">name</code> and <code class="text-sky-400">firstname</code>/<code class="text-sky-400">surname</code> to every document. This ensures backward compatibility until every consumer has been updated and the old field can be safely retired.</span>
+                        <span data-lang="fi">Siirtymäkauden aikana sovellus kirjoittaa sekä <code class="text-sky-400">name</code> että <code class="text-sky-400">firstname</code>/<code class="text-sky-400">surname</code> jokaiseen dokumenttiin. Tämä varmistaa taaksepäin yhteensopivuuden, kunnes jokainen kuluttaja on päivitetty ja vanha kenttä voidaan turvallisesti poistaa.</span>
                     </p>
                 </div>
+            </div>
+        </article>
+
+        <!-- Summary / How It Works Section -->
+        <article class="skeuo-panel p-10 space-y-6 border-l-8 border-l-emerald-500">
+            <h3 class="text-2xl font-black text-white uppercase italic tracking-tight">
+                <span data-lang="en">How It Works In Practice</span>
+                <span data-lang="fi">Miten Se Toimii Käytännössä</span>
+            </h3>
+            <div class="text-slate-300 leading-relaxed space-y-4">
+                <p>
+                    <span data-lang="en"><strong class="text-white">Step 1:</strong> Deploy a new version of your application code that can read both v1 and v2 documents (Schema-on-Read). No database changes yet — just smarter code.</span>
+                    <span data-lang="fi"><strong class="text-white">Vaihe 1:</strong> Julkaise uusi versio sovelluskoodistasi, joka osaa lukea sekä v1- että v2-dokumentteja (Skeema luettaessa). Ei tietokantamuutoksia vielä — vain älykkäämpi koodi.</span>
+                </p>
+                <p>
+                    <span data-lang="en"><strong class="text-white">Step 2:</strong> Enable Dual-Write. Every new write or update now saves data in both the old and new format simultaneously.</span>
+                    <span data-lang="fi"><strong class="text-white">Vaihe 2:</strong> Ota kaksoiskirjoitus käyttöön. Jokainen uusi tallennus tai päivitys tallentaa nyt tiedot sekä vanhassa että uudessa muodossa samanaikaisesti.</span>
+                </p>
+                <p>
+                    <span data-lang="en"><strong class="text-white">Step 3:</strong> Activate the Change Feed processor. An Azure Function starts converting existing v1 records to v2 in the background, at a controlled pace to stay within your RU/s budget.</span>
+                    <span data-lang="fi"><strong class="text-white">Vaihe 3:</strong> Aktivoi muutosvirran käsittelijä. Azure Function alkaa muuntaa olemassa olevia v1-tietueita v2-muotoon taustalla, hallitulla nopeudella RU/s-budjetin rajoissa.</span>
+                </p>
+                <p>
+                    <span data-lang="en"><strong class="text-white">Step 4:</strong> Monitor progress. Once all documents are confirmed as v2, remove the legacy <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">name</code> field and the backward-compatible code paths.</span>
+                    <span data-lang="fi"><strong class="text-white">Vaihe 4:</strong> Seuraa edistymistä. Kun kaikki dokumentit on varmistettu v2-muotoon, poista vanha <code class="text-sky-400 bg-slate-800 px-1.5 py-0.5 rounded">name</code>-kenttä ja taaksepäin yhteensopiva koodi.</span>
+                </p>
+            </div>
+            <div class="skeuo-inset p-6 text-emerald-400 text-sm font-medium italic">
+                <span data-lang="en">💡 The entire process happens with zero downtime. Users never see a loading screen, and the database never goes offline.</span>
+                <span data-lang="fi">💡 Koko prosessi tapahtuu ilman käyttökatkoja. Käyttäjät eivät koskaan näe latausnäyttöä, eikä tietokanta mene koskaan offline-tilaan.</span>
             </div>
         </article>
     </main>

@@ -118,7 +118,7 @@
         </section>
 
         <!-- Simplified Content -->
-        <header class="text-center py-8">
+        <header class="text-center py-8 space-y-6">
             <h2 class="text-4xl font-black text-white mb-4 uppercase italic tracking-tighter">
                 <span data-lang="en">The "Address Book" Problem</span>
                 <span data-lang="fi">"Osoitekirja ja kadonnut tieto"</span>
@@ -127,6 +127,16 @@
                 <span data-lang="en">How do you reorganize a thousand-page book while people are still trying to read it?</span>
                 <span data-lang="fi">Kuinka järjestät tuhansien sivujen opuksen uusiksi, kun lukijoilla on "kiire kuin kukkopojalla"?</span>
             </p>
+            <div class="skeuo-panel p-8 text-left max-w-3xl mx-auto">
+                <p class="text-slate-300 leading-relaxed">
+                    <span data-lang="en">Imagine a company has a big digital address book with thousands of people in it. Each entry just has one field: <strong class="text-orange-400">"Name"</strong> — like "Jane Smith". But now, the company needs the first name and last name <strong class="text-white">in separate boxes</strong> so they can sort people alphabetically by last name, or send personalized emails that start with "Hi Jane!".</span>
+                    <span data-lang="fi">Kuvittele, että yrityksellä on suuri digitaalinen osoitekirja, jossa on tuhansia henkilöitä. Jokaisessa merkinnässä on vain yksi kenttä: <strong class="text-orange-400">"Nimi"</strong> — kuten "Jane Smith". Mutta nyt yritys tarvitsee etunimen ja sukunimen <strong class="text-white">erillisiin laatikoihin</strong>, jotta he voivat lajitella ihmiset sukunimen mukaan tai lähettää henkilökohtaisia sähköposteja, jotka alkavat "Hei Jane!".</span>
+                </p>
+                <p class="text-slate-300 leading-relaxed mt-4">
+                    <span data-lang="en">The challenge? You can't close the address book to fix it. People are using it <strong class="text-white">right now</strong> — searching for contacts, adding new ones, updating phone numbers. You have to reorganize the book <strong class="text-sky-400">while it's still open on everyone's desk</strong>.</span>
+                    <span data-lang="fi">Haaste? Et voi sulkea osoitekirjaa korjaamista varten. Ihmiset käyttävät sitä <strong class="text-white">juuri nyt</strong> — etsivät yhteystietoja, lisäävät uusia, päivittävät puhelinnumeroita. Sinun täytyy järjestää kirja uudelleen <strong class="text-sky-400">samalla kun se on auki jokaisella pöydällä</strong>.</span>
+                </p>
+            </div>
         </header>
 
         <section class="grid md:grid-cols-2 gap-12">
@@ -139,8 +149,8 @@
                 <p class="text-slate-400 leading-relaxed font-medium">
                     <span data-lang="en" class="block mb-2 italic text-slate-500">"Like finding a needle in a haystack"</span>
                     <span data-lang="fi" class="block mb-2 italic text-slate-500">"Työtä kuin neulan etsimisessä heinäsuovasta"</span>
-                    <span data-lang="en">All information is in one long line. It's like a messy desk where you have to look through everything to find one small detail.</span>
-                    <span data-lang="fi">Kaikki tieto on yhdessä putkessa. Se on kuin sekainen työpöytä, josta on vaikea löytää mitään nopeasti.</span>
+                    <span data-lang="en">All information is in one long line. It's like a messy desk where you have to look through everything to find one small detail. If you want to find everyone whose last name is "Smith", you'd have to read every single entry and try to figure out which part is the first name and which is the last name.</span>
+                    <span data-lang="fi">Kaikki tieto on yhdessä putkessa. Se on kuin sekainen työpöytä, josta on vaikea löytää mitään nopeasti. Jos haluat löytää kaikki joiden sukunimi on "Smith", sinun pitäisi lukea jokainen merkintä erikseen ja yrittää päätellä, mikä osa on etunimi ja mikä sukunimi.</span>
                 </p>
             </div>
             <div class="skeuo-panel p-10 space-y-4">
@@ -150,8 +160,8 @@
                     <span data-lang="fi">Uusi aika</span>
                 </h3>
                 <p class="text-slate-400 leading-relaxed font-medium">
-                    <span data-lang="en">Data is sorted into neat folders. Finding a person is now instant. The business runs faster and everyone is happier.</span>
-                    <span data-lang="fi">Tieto on jaettu omiin lokeroihinsa. Kaikki löytyy heti ja homma rullaa eteenpäin ilman turhaa odottelua.</span>
+                    <span data-lang="en">Data is sorted into neat folders. Finding a person is now instant. The business runs faster and everyone is happier. With separate "First Name" and "Last Name" fields, the computer can instantly sort, search, and display names the right way — no guessing required.</span>
+                    <span data-lang="fi">Tieto on jaettu omiin lokeroihinsa. Kaikki löytyy heti ja homma rullaa eteenpäin ilman turhaa odottelua. Erillisillä "Etunimi" ja "Sukunimi" kentillä tietokone voi heti lajitella, hakea ja näyttää nimet oikein — ei arvailua tarvita.</span>
                 </p>
             </div>
         </section>
@@ -162,9 +172,68 @@
                     <span data-lang="en">Why not fix it all at once?</span>
                     <span data-lang="fi">Miksi ei laiteta kaikkea kerralla kuntoon?</span>
                 </h3>
-                <div class="skeuo-inset p-8 text-slate-300 text-lg leading-relaxed font-medium">
-                    <span data-lang="en">If we have thousands of users, it's like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system for our customers.</span>
-                    <span data-lang="fi">Kun käyttäjiä on tuhansia, remontti on kuin "vaihtaisi renkaita liikkuvasta autosta". Ei voida vetää piuhoja seinästä.</span>
+                <div class="skeuo-inset p-8 text-slate-300 text-lg leading-relaxed font-medium space-y-4">
+                    <p>
+                        <span data-lang="en">If we have thousands of users, it's like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system for our customers.</span>
+                        <span data-lang="fi">Kun käyttäjiä on tuhansia, remontti on kuin "vaihtaisi renkaita liikkuvasta autosta". Ei voida vetää piuhoja seinästä.</span>
+                    </p>
+                    <p>
+                        <span data-lang="en">There are three problems at the same time: <strong class="text-orange-400">too much data</strong> to change quickly, <strong class="text-orange-400">too many people</strong> using the system right now, and <strong class="text-orange-400">a limited budget</strong> for how many changes the database can handle per second.</span>
+                        <span data-lang="fi">Kolme ongelmaa samaan aikaan: <strong class="text-orange-400">liikaa dataa</strong> muutettavaksi nopeasti, <strong class="text-orange-400">liikaa käyttäjiä</strong> järjestelmässä juuri nyt, ja <strong class="text-orange-400">rajallinen budjetti</strong> sille, kuinka monta muutosta tietokanta kestää sekunnissa.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- The Smart Solution -->
+            <div class="max-w-3xl mx-auto space-y-8">
+                <h3 class="text-3xl font-black text-emerald-400 text-center uppercase italic tracking-tighter">
+                    <span data-lang="en">The Smart Solution</span>
+                    <span data-lang="fi">Älykäs Ratkaisu</span>
+                </h3>
+                <div class="grid gap-6">
+                    <div class="skeuo-inset p-6 flex gap-6 items-start">
+                        <span class="text-emerald-500 font-black text-2xl">1</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-2">
+                                <span data-lang="en">Teach the App Both Languages</span>
+                                <span data-lang="fi">Opeta Sovellus Puhumaan Molempia Kieliä</span>
+                            </h4>
+                            <p class="text-slate-400 leading-relaxed text-sm">
+                                <span data-lang="en">First, update the app so it knows how to read both the old format ("Jane Smith") and the new format (First: "Jane", Last: "Smith"). This way, nothing breaks — old and new entries both work perfectly.</span>
+                                <span data-lang="fi">Päivitä ensin sovellus niin, että se osaa lukea sekä vanhan muodon ("Jane Smith") että uuden muodon (Etunimi: "Jane", Sukunimi: "Smith"). Näin mikään ei mene rikki — vanhat ja uudet merkinnät toimivat molemmat.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="skeuo-inset p-6 flex gap-6 items-start">
+                        <span class="text-emerald-500 font-black text-2xl">2</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-2">
+                                <span data-lang="en">Quietly Fix Old Entries in the Background</span>
+                                <span data-lang="fi">Korjaa Vanhat Merkinnät Hiljaa Taustalla</span>
+                            </h4>
+                            <p class="text-slate-400 leading-relaxed text-sm">
+                                <span data-lang="en">A helper process works behind the scenes, slowly converting old entries to the new format — one at a time, at a pace the system can handle. Nobody notices it's working.</span>
+                                <span data-lang="fi">Apuprosessi työskentelee kulisseissa, muuntaen vanhoja merkintöjä hitaasti uuteen muotoon — yksi kerrallaan, sellaisella vauhdilla jonka järjestelmä kestää. Kukaan ei huomaa sen toimivan.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="skeuo-inset p-6 flex gap-6 items-start">
+                        <span class="text-emerald-500 font-black text-2xl">3</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-2">
+                                <span data-lang="en">Clean Up When Done</span>
+                                <span data-lang="fi">Siivoa Kun Valmis</span>
+                            </h4>
+                            <p class="text-slate-400 leading-relaxed text-sm">
+                                <span data-lang="en">Once every entry has been updated, remove the old code and the old format. The address book is now fully reorganized — and nobody ever had to stop working!</span>
+                                <span data-lang="fi">Kun jokainen merkintä on päivitetty, poista vanha koodi ja vanha muoto. Osoitekirja on nyt täysin järjestelty uudelleen — eikä kenkään joutunut koskaan lopettamaan töitä!</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="skeuo-inset p-6 text-emerald-400 text-sm font-medium italic text-center">
+                    <span data-lang="en">💡 The key idea: Fix data gradually in the background, while the system stays running for everyone. No downtime, no disruptions.</span>
+                    <span data-lang="fi">💡 Avainajatus: Korjaa tiedot vähitellen taustalla, samalla kun järjestelmä pysyy käynnissä kaikille. Ei käyttökatkoja, ei häiriöitä.</span>
                 </div>
             </div>
     </main>
