@@ -1,31 +1,26 @@
-# Image Generation Prompts: Nano Banana (Google Antigravity Style)
+# Nano Banana Prompts: Google Antigravity Style
 
-These prompts are optimized for high-end AI models like **Midjourney v6**, **DALL-E 3**, or **Stable Diffusion XL**. They focus on the "antigravity" look—floating elements, clean tech aesthetics, and skeuomorphic textures.
-
----
-
-### 🍌 Prompt 1: The Master Prompt (Skeuomorphic & Zero-G)
-> **Prompt:** A high-tech "Nano Banana" floating in a zero-gravity white minimalist laboratory. The banana has a translucent, glowing yellow outer shell with visible internal micro-circuitry and fiber-optic bundles. Surrounding it are floating UI elements, translucent glass panels, and colorful Google-style primary colored spheres (blue, red, yellow, green). Skeuomorphic textures, hyper-realistic brushed aluminum and polished glass, soft ray-traced shadows, 8k resolution, cinematic lighting, "Google Zero Gravity" aesthetic.
+Use these prompts in the **Nano Banana** image generation tool to create assets for the `nosqldatastructure` project. The focus is on the **Google Antigravity** aesthetic: minimalist, floating elements, primary colors, and clean physics.
 
 ---
 
-### 🔬 Prompt 2: The "Migration" Edition (Matches Website Theme)
-> **Prompt:** A miniature futuristic banana splitting into two perfectly symmetrical nano-halves in mid-air. One half is labeled "FIRST" and the other "LAST" in glowing cyan holograms. The style is skeuomorphic with heavy depth, soft tactile shadows, and a radial dark blue gradient background. Floating digital particles, high-contrast lighting, macro photography, shallow depth of field, sharp focus on the metallic circuitry inside the banana peel.
+### 🧱 Prompt 1: The "Shape Sorter" Core Asset
+> **Nano Banana Prompt:** Abstract 3D shape-sorter toy box floating in a zero-gravity white void. Minimalist design with soft-touch plastic textures. Large orange cubes and emerald-green rectangular prisms are drifting through air. A metallic wall with glowing cut-out slots is floating nearby. Primary Google colors (Blue, Red, Yellow, Green) used for subtle accents. Soft ambient occlusion shadows, clean 4k render, "Google Antigravity" physics look.
 
 ---
 
-### 🎨 Prompt 3: Finnish Abstract Flair (The "Pikku Banaani")
-> **Prompt:** An abstract, artistic interpretation of a "Nano Banana" rendered in a "Vaka Vanha Väinämöinen" tech-fantasy style. A metallic yellow banana floating over a frozen Finnish lake, surrounded by antigravity ripples of water and floating birch leaves made of gold. Google-style minimalist design language meets epic Nordic atmosphere. Soft morning mist, glowing internal LEDs, hyper-detailed textures, unreal engine 5 render style.
+### 🌊 Prompt 2: Live Logic Stream (Background)
+> **Nano Banana Prompt:** A stream of floating translucent data blocks moving in a curved path across a minimalist tech laboratory. The blocks are falling and colliding gently as if weightless. High-contrast lighting but primarily white/light-grey background. Cyan and Orange highlights. Ray-traced glass reflections, depth of field, "Google Search Easter Egg" aesthetic.
 
 ---
 
-### 💡 Recommended Parameters (Midjourney)
-- `--ar 16:9` (For website hero sections)
-- `--stylize 250` (Balanced artistic flair)
-- `--v 6.0` (Latest detail)
-- `--no messy, blurry, low-res` (Negative prompt)
+### 🧪 Prompt 3: The "Migration" Abstract
+> **Nano Banana Prompt:** A macro shot of a monolithic orange data crystal splitting into two smaller emerald-green crystals in mid-air. Tiny digital particles and primary-colored spheres (Google style) orbit the center point. Zero-gravity, high-tech skeuomorphism, clean shadows on a flat light-blue surface below. Hyper-detailed, 8k, minimalist tech art.
 
 ---
 
-### 🛠️ Use Case: 
-Use these images as background assets or modal hero images in the `nosqldatastructure` project to visually represent "Data in Motion" or "The Smallest Unit of Data."
+### 🎨 Style Guide for Nano Banana
+- **Background:** Prefer `#FFFFFF` or very light grey for that classic "Google" look.
+- **Lighting:** Flat, soft, non-dramatic shadows (Ambient Occlusion).
+- **Physics:** No "grounding"—all objects should look caught in mid-air.
+- **Subject:** Data blocks, UI elements, and structural cut-outs.
