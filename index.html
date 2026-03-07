@@ -8,7 +8,7 @@
     <!-- Primary Meta Tags -->
     <meta name="title" content="Azure Cosmos DB | Schema Migration Visualizer">
     <meta name="description" content="An interactive skeuomorphic dashboard visualizing NoSQL schema evolution from monolithic to structured data in Azure Cosmos DB.">
-    <meta name="keywords" content="Azure, Cosmos DB, NoSQL, Schema Migration, Database Design, Three.js, Tailwind CSS, Skeuomorphism">
+    <meta name="keywords" content="Azure, Cosmos DB, NoSQL, Schema Migration, Database Design, Tailwind CSS, Skeuomorphism">
     <meta name="author" content="Krugou">
     <meta name="theme-color" content="#0f172a">
 
@@ -16,27 +16,19 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://krugou.github.io/nosqldatastructure/">
     <meta property="og:title" content="Azure Cosmos DB | Schema Migration Visualizer">
-    <meta property="og:description" content="Visualizing NoSQL schema evolution with interactive 3D and high-contrast CSS simulations.">
+    <meta property="og:description" content="Visualizing NoSQL schema evolution with interactive high-contrast CSS simulations.">
     <meta property="og:image" content="https://krugou.github.io/nosqldatastructure/schema_evolution.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://krugou.github.io/nosqldatastructure/">
     <meta property="twitter:title" content="Azure Cosmos DB | Schema Migration Visualizer">
-    <meta property="twitter:description" content="Visualizing NoSQL schema evolution with interactive 3D and high-contrast CSS simulations.">
+    <meta property="twitter:description" content="Visualizing NoSQL schema evolution with interactive high-contrast CSS simulations.">
     <meta property="twitter:image" content="https://krugou.github.io/nosqldatastructure/schema_evolution.png">
 
     <link rel="icon" type="image/png" href="schema_evolution.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
     <style>
         :root {
             --bg: #0f172a;
@@ -114,11 +106,6 @@
                 <span data-lang="fi">Selkokielinen opas</span>
             </a>
         </div>
-        <button onclick="openModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-6 rounded-full shadow-lg border border-sky-700 flex items-center gap-2 transition-all">
-            <span class="text-lg">📽️</span>
-            <span data-lang="en">3D Simulation</span>
-            <span data-lang="fi">3D-Simulaatio</span>
-        </button>
     </nav>
 
     <!-- Main Content Container -->
@@ -283,25 +270,25 @@
                 <!-- The "Wall" -->
                 <div class="relative w-full max-w-3xl h-56 skeuo-inset flex items-center justify-center gap-12 border-x-8 border-slate-800 overflow-hidden">
                     <!-- Old Slot -->
-                    <div id="css-old-slot" class="w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-xs font-black text-slate-700 transition-all duration-500">
+                    <div id="css-old-slot" class="absolute w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-xs font-black text-slate-700 transition-all duration-500 opacity-100 z-10 left-1/2 -ml-24">
                         NAME SLOT
                     </div>
                     <!-- New Slots -->
-                    <div id="css-new-slots" class="hidden gap-8 transition-all duration-500">
+                    <div id="css-new-slots" class="absolute flex gap-8 transition-all duration-500 opacity-0 z-10 left-1/2 -ml-[136px]">
                         <div class="w-28 h-28 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-xs font-black text-sky-900/50">FIRST</div>
                         <div class="w-28 h-28 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-xs font-black text-sky-900/50">LAST</div>
                     </div>
 
                     <!-- The Moving Data -->
-                    <div id="css-data-container" class="absolute right-0 translate-x-[400px] transition-all duration-700 ease-in-out">
+                    <div id="css-data-container" class="absolute left-1/2 -ml-24 translate-x-[400px] transition-all duration-700 ease-in-out z-20 flex items-center justify-center w-48 h-28">
                         <!-- Legacy Block -->
-                        <div id="css-block-old" class="w-48 h-24 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800 text-lg">
+                        <div id="css-block-old" class="absolute w-48 h-24 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800 text-lg transition-all duration-500 transform scale-100 opacity-100">
                             NAME
                         </div>
                         <!-- New Blocks -->
-                        <div id="css-blocks-new" class="hidden gap-4">
-                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2">FIRST</div>
-                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2">LAST</div>
+                        <div id="css-blocks-new" class="absolute flex gap-4 transition-all duration-500 transform scale-50 opacity-0 w-[208px]">
+                            <div id="css-block-a" class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2 transition-transform duration-700 translate-x-[52px]">FIRST</div>
+                            <div id="css-block-b" class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2 transition-transform duration-700 -translate-x-[52px]">LAST</div>
                         </div>
                     </div>
                 </div>
@@ -320,48 +307,12 @@
                     <button onclick="setCssStep(3)" id="cbtn3" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">4</button>
                     <button onclick="setCssStep(4)" id="cbtn4" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">5</button>
                 </div>
-                <button onclick="transitionToThree()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-4 px-8 rounded-lg shadow-lg flex items-center gap-3 active:scale-95 transition-all">
-                    <span data-lang="en">Next: 3D Physics 3️⃣</span>
-                    <span data-lang="fi">Seuraava: 3D Fysiikka 3️⃣</span>
-                </button>
+
             </div>
         </div>
     </div>
 
-    <!-- 3D Simulation Modal -->
-    <div id="modal-overlay" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[70] hidden flex items-center justify-center p-8">
-        <div class="skeuo-panel w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden relative border-2 border-slate-700">
-            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/80">
-                <h3 class="text-emerald-400 font-black uppercase text-sm tracking-[0.2em] flex items-center gap-3">
-                    <span class="text-xl">🛠️</span>
-                    <span data-lang="en">Phase 2: Advanced 3D Simulation Environment</span>
-                    <span data-lang="fi">Vaihe 2: Kehittynyt 3D-ympäristö</span>
-                </h3>
-                <div class="flex gap-4">
-                    <button onclick="backToCss()" class="skeuo-button px-4 py-2 rounded-lg flex items-center justify-center text-slate-300 font-bold text-xs">
-                        &larr; <span data-lang="en" class="ml-2">Logic Phase</span><span data-lang="fi" class="ml-2">Logiikkavaihe</span>
-                    </button>
-                    <button onclick="closeModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl">&times;</button>
-                </div>
-            </div>
-            <div id="three-canvas" class="flex-grow bg-black relative">
-                <div class="absolute top-6 left-6 p-4 skeuo-panel bg-slate-900/90 pointer-events-none z-10 border border-slate-800 border-l-4 border-l-emerald-500">
-                    <p id="three-status" class="text-white font-medium uppercase tracking-wider text-xs w-64 leading-relaxed">
-                        System Ready
-                    </p>
-                </div>
-                <!-- Optional Embedded Background Image for extra flair -->
-                <img src="schema_evolution.png" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" />
-            </div>
-            <div class="p-6 bg-slate-900 border-t border-slate-800 flex justify-center items-center gap-6">
-                <button onclick="setThreeStep(0)" id="tbtn0" class="skeuo-button px-8 py-4 text-white font-black rounded-lg border-2 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.2)]">Step 1</button>
-                <button onclick="setThreeStep(1)" id="tbtn1" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 2</button>
-                <button onclick="setThreeStep(2)" id="tbtn2" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 3</button>
-                <button onclick="setThreeStep(3)" id="tbtn3" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 4</button>
-                <button onclick="setThreeStep(4)" id="tbtn4" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 5</button>
-            </div>
-        </div>
-    </div>
+
 
     <script>
         function setLanguage(lang) {
@@ -381,23 +332,7 @@
         }
         function closeCssModal() { document.getElementById('css-modal-overlay').classList.add('hidden'); }
         
-        function openModal() { 
-            document.getElementById('css-modal-overlay').classList.add('hidden');
-            document.getElementById('modal-overlay').classList.remove('hidden'); 
-            setThreeStep(0);
-        }
-        function closeModal() { 
-            document.getElementById('modal-overlay').classList.add('hidden'); 
-            document.getElementById('css-modal-overlay').classList.add('hidden'); 
-        }
-        function transitionToThree() {
-            closeCssModal();
-            openModal();
-        }
-        function backToCss() {
-            closeModal();
-            openCssModal();
-        }
+
 
         // CSS Animation Controller
         const statusEl = document.getElementById('css-status');
@@ -409,29 +344,34 @@
 
         const states = [
             { text_en: "Legacy: Valid Structure", text_fi: "Vanha muoto: Toimii vielä", action: () => {
-                oldSlot.classList.remove('hidden'); newSlots.classList.add('hidden');
-                oldBlock.classList.remove('hidden'); newBlocks.classList.add('hidden');
+                oldSlot.style.opacity = '1'; newSlots.style.opacity = '0';
+                oldBlock.style.transform = 'scale(1)'; oldBlock.style.opacity = '1';
+                newBlocks.style.transform = 'scale(0.5)'; newBlocks.style.opacity = '0';
+                document.getElementById('css-block-a').style.transform = 'translateX(52px)';
+                document.getElementById('css-block-b').style.transform = 'translateX(-52px)';
                 container.style.transform = 'translateX(400px)';
             }},
             { text_en: "System Upgrade: New Schema Required", text_fi: "Päivitys: Uusi skeema vaaditaan", action: () => {
                 container.style.transform = 'translateX(200px)';
-                oldSlot.classList.add('hidden'); newSlots.classList.remove('hidden');
-                newSlots.classList.add('flex');
+                oldSlot.style.opacity = '0'; newSlots.style.opacity = '1';
             }},
             { text_en: "Error: Schema Mismatch!", text_fi: "Virhe: Skeemaristiriita!", action: () => {
-                container.style.transform = 'translateX(80px)';
-                setTimeout(() => container.classList.add('animate-shake'), 300);
+                container.style.transform = 'translateX(100px)';
+                setTimeout(() => container.classList.add('animate-shake'), 400);
             }},
             { text_en: "Migrating Record...", text_fi: "Muunnetaan tietoa...", action: () => {
                 container.classList.remove('animate-shake');
-                container.style.transform = 'translateX(150px)';
+                container.style.transform = 'translateX(180px)';
+                
+                oldBlock.style.transform = 'scale(0.5)'; oldBlock.style.opacity = '0';
+                newBlocks.style.transform = 'scale(1)'; newBlocks.style.opacity = '1';
                 setTimeout(() => {
-                    oldBlock.classList.add('hidden'); newBlocks.classList.remove('hidden');
-                    newBlocks.classList.add('flex');
-                }, 300);
+                    document.getElementById('css-block-a').style.transform = 'translateX(0)';
+                    document.getElementById('css-block-b').style.transform = 'translateX(0)';
+                }, 100);
             }},
             { text_en: "Success: Optimized Delivery", text_fi: "Valmis: Optimoitu muoto", action: () => {
-                container.style.transform = 'translateX(-400px)';
+                container.style.transform = 'translateX(-12px)';
             }}
         ];
 
@@ -454,142 +394,6 @@
         }
     </script>
 
-    <script type="module">
-        import * as THREE from 'three';
-        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x0a0f1e);
-        const container = document.getElementById('three-canvas');
-        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(12, 10, 18);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.shadowMap.enabled = true;
-        container.appendChild(renderer.domElement);
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableZoom = false;
-
-        // BRIGHT LIGHTING
-        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-        const light = new THREE.DirectionalLight(0xffffff, 1.5);
-        light.position.set(10, 20, 10);
-        light.castShadow = true;
-        scene.add(light);
-
-        const fill = new THREE.PointLight(0x38bdf8, 2);
-        fill.position.set(-5, 5, 5);
-        scene.add(fill);
-
-        // Floor
-        const floor = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:0x1e293b}));
-        floor.rotation.x = -Math.PI/2;
-        floor.position.y = -3;
-        floor.receiveShadow = true;
-        scene.add(floor);
-
-        const oldMat = new THREE.MeshStandardMaterial({color: 0xf97316});
-        const newMat = new THREE.MeshStandardMaterial({color: 0x10b981});
-        const wallMat = new THREE.MeshStandardMaterial({color: 0x334155, metalness: 0.8, opacity: 0.5, transparent: true});
-
-        const wallGroup = new THREE.Group();
-        const wall = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
-        wall.castShadow = true;
-        wallGroup.add(wall);
-        scene.add(wallGroup);
-        wallGroup.visible = false;
-
-        const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 3), oldMat);
-        bigBox.castShadow = true;
-        scene.add(bigBox);
-        bigBox.position.x = 10;
-
-        const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
-        const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
-        scene.add(s1, s2);
-        s1.visible = s2.visible = false;
-
-        window.setThreeStep = function(stepIndex) {
-            for(let i=0; i<5; i++) {
-                const btn = document.getElementById('tbtn'+i);
-                if(i === stepIndex) {
-                    btn.classList.add('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
-                    btn.classList.remove('text-slate-500', 'border', 'border-slate-700');
-                } else {
-                    btn.classList.remove('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
-                    btn.classList.add('text-slate-500', 'border', 'border-slate-700');
-                }
-            }
-
-            const status = document.getElementById('three-status');
-            const lang = localStorage.getItem('preferred-lang') || 'en';
-
-            if(stepIndex === 0) {
-                status.innerText = lang === 'en' ? "1. Object instantiated" : "1. Objekti luotu";
-                wallGroup.visible = false;
-                bigBox.visible = true;
-                bigBox.position.x = 8;
-                s1.visible = s2.visible = false;
-            } 
-            else if(stepIndex === 1) {
-                status.innerText = lang === 'en' ? "2. New restrictions applied" : "2. Uudet rajoitteet asetettu";
-                wallGroup.visible = true;
-                bigBox.visible = true;
-                bigBox.position.x = 6;
-                s1.visible = s2.visible = false;
-            }
-            else if(stepIndex === 2) {
-                status.innerText = lang === 'en' ? "3. Collision: Payload too large for socket" : "3. Virhe: Paketti liian suuri";
-                wallGroup.visible = true;
-                bigBox.visible = true;
-                bigBox.position.x = 2; // Hits wall
-                s1.visible = s2.visible = false;
-            }
-            else if(stepIndex === 3) {
-                status.innerText = lang === 'en' ? "4. Payload refactored into segments" : "4. Paketti jaettu pienempiin osiin";
-                wallGroup.visible = true;
-                bigBox.visible = false;
-                s1.visible = s2.visible = true;
-                s1.position.set(3, 0, -0.8);
-                s2.position.set(3, 0, 0.8);
-            }
-            else if(stepIndex === 4) {
-                status.innerText = lang === 'en' ? "5. Transmission successful" : "5. Tiedonsiirto onnistunut";
-                wallGroup.visible = true;
-                bigBox.visible = false;
-                s1.visible = s2.visible = true;
-                s1.position.set(-6, 0, -0.8);
-                s2.position.set(-6, 0, 0.8);
-            }
-        }
-
-        // Initialize state
-        setThreeStep(0);
-
-        function animate() {
-            requestAnimationFrame(animate);
-            // Gentle floating animations independently of steps
-            if(bigBox.visible) {
-                bigBox.rotation.y += 0.005;
-                bigBox.position.y = Math.sin(Date.now()*0.002)*0.2;
-            }
-            if(s1.visible) {
-                s1.rotation.y += 0.005;
-                s2.rotation.y += 0.005;
-                s1.position.y = Math.sin(Date.now()*0.002)*0.2;
-                s2.position.y = Math.cos(Date.now()*0.002)*0.2;
-            }
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-            renderer.setSize(container.clientWidth, container.clientHeight);
-            camera.aspect = container.clientWidth / container.clientHeight;
-            camera.updateProjectionMatrix();
-        });
-    </script>
 </body>
 </html>

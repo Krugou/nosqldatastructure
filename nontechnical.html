@@ -29,14 +29,7 @@
     <link rel="icon" type="image/png" href="schema_evolution.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
+
     <style>
         :root {
             --bg: #0f172a;
@@ -102,11 +95,7 @@
                 <span data-lang="fi">Tekninen opas</span>
             </a>
         </div>
-        <button onclick="openModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-6 rounded-full shadow-lg border border-sky-700 flex items-center gap-2 transition-all">
-            <span class="text-lg">📽️</span>
-            <span data-lang="en">3D View</span>
-            <span data-lang="fi">3D-Näkymä</span>
-        </button>
+
     </nav>
 
     <!-- Main Content Container -->
@@ -232,48 +221,12 @@
                     <button onclick="setCssStep(3)" id="cbtn3" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">4</button>
                     <button onclick="setCssStep(4)" id="cbtn4" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">5</button>
                 </div>
-                <button onclick="transitionToThree()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-4 px-8 rounded-lg shadow-lg flex items-center gap-3 active:scale-95 transition-all">
-                    <span data-lang="en">Next: 3D Toy Box 📦</span>
-                    <span data-lang="fi">Seuraava: 3D Lelulaatikko 📦</span>
-                </button>
+
             </div>
         </div>
     </div>
 
-    <!-- 3D View Modal -->
-    <div id="modal-overlay" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[70] hidden flex items-center justify-center p-8">
-        <div class="skeuo-panel w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden relative border-2 border-slate-700">
-            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/80">
-                <h3 class="text-emerald-400 font-black uppercase text-sm tracking-[0.2em] flex items-center gap-3">
-                    <span class="text-xl">🛠️</span>
-                    <span data-lang="en">Chapter 2: The 3D Toy Box Simulation</span>
-                    <span data-lang="fi">Luku 2: 3D Lelulaatikon Simulaatio</span>
-                </h3>
-                <div class="flex gap-4">
-                    <button onclick="backToCss()" class="skeuo-button px-4 py-2 rounded-lg flex items-center justify-center text-slate-300 font-bold text-xs">
-                        &larr; <span data-lang="en" class="ml-2">Logic Phase</span><span data-lang="fi" class="ml-2">Logiikkavaihe</span>
-                    </button>
-                    <button onclick="closeModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl">&times;</button>
-                </div>
-            </div>
-            <div id="three-canvas" class="flex-grow bg-black relative">
-                <div class="absolute top-6 left-6 p-4 skeuo-panel bg-slate-900/90 pointer-events-none z-10 border border-slate-800 border-l-4 border-l-emerald-500">
-                    <p id="three-status" class="text-white font-medium uppercase tracking-wider text-xs w-64 leading-relaxed">
-                        Ready to play!
-                    </p>
-                </div>
-                <!-- Embedded Image -->
-                <img src="schema_evolution.png" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" />
-            </div>
-            <div class="p-6 bg-slate-900 border-t border-slate-800 flex justify-center items-center gap-6">
-                <button onclick="setThreeStep(0)" id="tbtn0" class="skeuo-button px-8 py-4 text-white font-black rounded-lg border-2 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.2)]">Step 1</button>
-                <button onclick="setThreeStep(1)" id="tbtn1" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 2</button>
-                <button onclick="setThreeStep(2)" id="tbtn2" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 3</button>
-                <button onclick="setThreeStep(3)" id="tbtn3" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 4</button>
-                <button onclick="setThreeStep(4)" id="tbtn4" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 5</button>
-            </div>
-        </div>
-    </div>
+
 
     <script>
         function setLanguage(lang) {
@@ -293,23 +246,8 @@
         }
         function closeCssModal() { document.getElementById('css-modal-overlay').classList.add('hidden'); }
         
-        function openModal() { 
-            document.getElementById('css-modal-overlay').classList.add('hidden');
-            document.getElementById('modal-overlay').classList.remove('hidden'); 
-            setThreeStep(0);
-        }
-        function closeModal() { 
-            document.getElementById('modal-overlay').classList.add('hidden'); 
-            document.getElementById('css-modal-overlay').classList.add('hidden'); 
-        }
-        function transitionToThree() {
-            closeCssModal();
-            openModal();
-        }
-        function backToCss() {
-            closeModal();
-            openCssModal();
-        }
+
+
 
         // Simple Animation Logic
         const statusEl = document.getElementById('css-status');
@@ -366,143 +304,6 @@
         }
     </script>
 
-    <script type="module">
-        import * as THREE from 'three';
-        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x0a0f1e);
-        const container = document.getElementById('three-canvas');
-        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(12, 10, 18);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.shadowMap.enabled = true;
-        container.appendChild(renderer.domElement);
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableZoom = false;
-
-        // HIGH INTENSITY LIGHTING
-        scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-        const sun = new THREE.DirectionalLight(0xffffff, 2.0);
-        sun.position.set(10, 20, 10);
-        sun.castShadow = true;
-        scene.add(sun);
-
-        const rim = new THREE.PointLight(0x38bdf8, 3);
-        rim.position.set(-10, 10, -10);
-        scene.add(rim);
-
-        // Desk
-        const desk = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:0x1e293b, roughness: 0.2}));
-        desk.rotation.x = -Math.PI/2;
-        desk.position.y = -3;
-        desk.receiveShadow = true;
-        scene.add(desk);
-
-        const toyMat = new THREE.MeshStandardMaterial({color: 0xf97316, roughness: 0.1});
-        const newToyMat = new THREE.MeshStandardMaterial({color: 0x10b981, roughness: 0.1});
-        const wallMat = new THREE.MeshStandardMaterial({color: 0x334155, metalness: 0.8, opacity: 0.5, transparent: true});
-
-        const wallGroup = new THREE.Group();
-        const wall = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
-        wall.castShadow = true;
-        wallGroup.add(wall);
-        scene.add(wallGroup);
-        wallGroup.visible = false;
-
-        const toy = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 3), toyMat);
-        toy.castShadow = true;
-        scene.add(toy);
-
-        const t1 = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 1.6), newToyMat);
-        const t2 = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 1.6), newToyMat);
-        scene.add(t1, t2);
-        t1.visible = t2.visible = false;
-
-        window.setThreeStep = function(stepIndex) {
-            for(let i=0; i<5; i++) {
-                const btn = document.getElementById('tbtn'+i);
-                if(i === stepIndex) {
-                    btn.classList.add('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
-                    btn.classList.remove('text-slate-500', 'border', 'border-slate-700');
-                } else {
-                    btn.classList.remove('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
-                    btn.classList.add('text-slate-500', 'border', 'border-slate-700');
-                }
-            }
-
-            const status = document.getElementById('three-status');
-            const lang = localStorage.getItem('preferred-lang') || 'en';
-
-            if(stepIndex === 0) {
-                status.innerText = lang === 'en' ? "Here is the big toy box." : "Tässä on iso lelu.";
-                wallGroup.visible = false;
-                toy.visible = true;
-                toy.position.x = 8;
-                t1.visible = t2.visible = false;
-            } 
-            else if(stepIndex === 1) {
-                status.innerText = lang === 'en' ? "We put up a new wall with smaller holes." : "Laitoimme seinän jossa on pienet reiät.";
-                wallGroup.visible = true;
-                toy.visible = true;
-                toy.position.x = 6;
-                t1.visible = t2.visible = false;
-            }
-            else if(stepIndex === 2) {
-                status.innerText = lang === 'en' ? "Bonk! The big toy doesn't fit!" : "Bumps! Iso lelu ei sovi!";
-                wallGroup.visible = true;
-                toy.visible = true;
-                toy.position.x = 2; // Hits wall
-                t1.visible = t2.visible = false;
-            }
-            else if(stepIndex === 3) {
-                status.innerText = lang === 'en' ? "We split the toy into two pieces." : "Jaamme lelun kahteen osaan.";
-                wallGroup.visible = true;
-                toy.visible = false;
-                t1.visible = t2.visible = true;
-                t1.position.set(3, 0, -1.0);
-                t2.position.set(3, 0, 1.0);
-            }
-            else if(stepIndex === 4) {
-                status.innerText = lang === 'en' ? "Now they fit perfectly!" : "Nyt ne mahtuvat hienosti!";
-                wallGroup.visible = true;
-                toy.visible = false;
-                t1.visible = t2.visible = true;
-                t1.position.set(-6, 0, -1.0);
-                t2.position.set(-6, 0, 1.0);
-            }
-        }
-
-        // Initialize state
-        setThreeStep(0);
-
-        function animate() {
-            requestAnimationFrame(animate);
-            if(toy.visible) {
-                toy.rotation.y += 0.01;
-                toy.rotation.x += 0.005;
-                toy.position.y = Math.sin(Date.now()*0.002)*0.2;
-            }
-            if(t1.visible) {
-                t1.rotation.y += 0.01;
-                t2.rotation.y += 0.01;
-                t1.rotation.x += 0.005;
-                t2.rotation.x += 0.005;
-                t1.position.y = Math.sin(Date.now()*0.002)*0.2;
-                t2.position.y = Math.cos(Date.now()*0.002)*0.2;
-            }
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-            renderer.setSize(container.clientWidth, container.clientHeight);
-            camera.aspect = container.clientWidth / container.clientHeight;
-            camera.updateProjectionMatrix();
-        });
-    </script>
 </body>
 </html>
