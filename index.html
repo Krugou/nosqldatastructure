@@ -176,23 +176,93 @@
             </div>
         </section>
 
-        <article class="skeuo-panel p-10 space-y-8">
-            <h3 class="text-2xl font-black text-white uppercase italic tracking-tight">Best Practices</h3>
+        <article class="skeuo-panel p-10 space-y-8 border-l-8 border-l-orange-500">
+            <h3 class="text-2xl font-black text-white uppercase italic tracking-tight flex items-center justify-between">
+                <span>
+                    <span data-lang="en">The Migration Trilemma</span>
+                    <span data-lang="fi">Migraatiotrilemma</span>
+                </span>
+                <span class="text-sm text-slate-500 font-medium normal-case">
+                    <span data-lang="en">"Rock and a hard place"</span>
+                    <span data-lang="fi">"Suo siellä, vetelä täällä"</span>
+                </span>
+            </h3>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="skeuo-inset p-6 space-y-3">
-                    <span class="text-sky-500 font-black">01</span>
-                    <h4 class="text-white font-bold text-xs uppercase">Schema-on-Read</h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">Update DAL to handle both versions. Parse 'name' if 'firstname' is missing.</p>
+                <div class="skeuo-inset p-6 space-y-3 border-t-2 border-t-orange-500/50">
+                    <h4 class="text-white font-bold text-sm uppercase">
+                        <span data-lang="en">Massive Data Volume</span>
+                        <span data-lang="fi">Valtava Datamäärä</span>
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">Reorganizing thousands of records takes time and precision.</span>
+                        <span data-lang="fi">Tuhansien tietueiden uudelleenjärjestely vaatii aikaa ja tarkkuutta.</span>
+                    </p>
                 </div>
-                <div class="skeuo-inset p-6 space-y-3">
-                    <span class="text-sky-500 font-black">02</span>
-                    <h4 class="text-white font-bold text-xs uppercase">Change Feed</h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">Background process listens to updates and migrates records to v2 on-the-fly.</p>
+                <div class="skeuo-inset p-6 space-y-3 border-t-2 border-t-orange-500/50">
+                    <h4 class="text-white font-bold text-sm uppercase">
+                        <span data-lang="en">High Request Load</span>
+                        <span data-lang="fi">Korkea Käyttöaste</span>
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">Active users cannot experience slowdowns or maintenance screens.</span>
+                        <span data-lang="fi">Aktiiviset käyttäjät eivät voi kärsiä hitauksista tai huoltokatkoista.</span>
+                    </p>
                 </div>
-                <div class="skeuo-inset p-6 space-y-3">
-                    <span class="text-sky-500 font-black">03</span>
-                    <h4 class="text-white font-bold text-xs uppercase">Dual Write</h4>
-                    <p class="text-[10px] text-slate-400 leading-relaxed">Temporarily write to both fields until migration is confirmed complete.</p>
+                <div class="skeuo-inset p-6 space-y-3 border-t-2 border-t-orange-500/50">
+                    <h4 class="text-white font-bold text-sm uppercase">
+                        <span data-lang="en">Limited Throughput (RU/s)</span>
+                        <span data-lang="fi">Rajallinen Kapasiteetti (RU/s)</span>
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        <span data-lang="en">Updates must be throttled to avoid spiking database costs.</span>
+                        <span data-lang="fi">Päivityksiä on hidastettava, jotteivät tietokantakustannukset räjähdä.</span>
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="skeuo-panel p-10 space-y-8">
+            <h3 class="text-2xl font-black text-white uppercase italic tracking-tight">
+                <span data-lang="en">Best Practices</span>
+                <span data-lang="fi">Parhaat Käytännöt</span>
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="skeuo-inset p-6 space-y-3 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]">
+                    <span class="text-emerald-500 font-black">01</span>
+                    <h4 class="text-white font-bold text-xs uppercase">
+                        <span data-lang="en">Schema-on-Read</span>
+                        <span data-lang="fi">Skeema Luettaessa</span>
+                    </h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                        <span data-lang="en">Update DAL to handle both versions. Parse 'name' if 'firstname' is missing.</span>
+                        <span data-lang="fi">Päivitä DAL tukemaan molempia versioita. Jäsennä 'name' jos 'firstname' puuttuu.</span>
+                    </p>
+                </div>
+                <div class="skeuo-inset p-6 space-y-3 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]">
+                    <span class="text-emerald-500 font-black">02</span>
+                    <h4 class="text-white font-bold text-xs uppercase">
+                        <span data-lang="en">Change Feed</span>
+                        <span data-lang="fi">Muutosvirta</span>
+                    </h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed italic mb-1 text-emerald-400/70 block">
+                        <span data-lang="en">"Slow and steady wins the race"</span>
+                        <span data-lang="fi">"Hiljaa hyvää tulee"</span>
+                    </p>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                        <span data-lang="en">Background process listens to updates and migrates records to v2 on-the-fly.</span>
+                        <span data-lang="fi">Taustaprosessi kuuntelee päivityksiä ja muuntaa tietueet v2-muotoon lennossa.</span>
+                    </p>
+                </div>
+                <div class="skeuo-inset p-6 space-y-3 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]">
+                    <span class="text-emerald-500 font-black">03</span>
+                    <h4 class="text-white font-bold text-xs uppercase">
+                        <span data-lang="en">Dual Write</span>
+                        <span data-lang="fi">Kaksoiskirjoitus</span>
+                    </h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                        <span data-lang="en">Temporarily write to both fields until migration is confirmed complete.</span>
+                        <span data-lang="fi">Kirjoita hetkellisesti molempiin kenttiin, kunnes siirtymä on varmasti valmis.</span>
+                    </p>
                 </div>
             </div>
         </article>
