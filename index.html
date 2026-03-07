@@ -27,90 +27,119 @@
             background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
             color: #f8fafc; 
         }
-        canvas { display: block; }
-        
-        /* Skeuomorphic Container */
-        #canvas-container { 
-            position: relative; 
-            height: 65vh; 
-            width: 100%; 
-            border-bottom: 4px solid #020617;
-            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5);
-            background: #000;
-        }
 
-        /* Skeuomorphic Panel */
         .skeuo-panel {
             background: var(--panel);
             border: 1px solid rgba(255,255,255,0.1);
             border-radius: 1rem;
-            box-shadow: 
-                0 10px 25px -5px var(--shadow),
-                inset 0 1px 1px var(--highlight);
+            box-shadow: 0 10px 25px -5px var(--shadow), inset 0 1px 1px var(--highlight);
         }
 
-        /* Skeuomorphic Inset (Concave) */
         .skeuo-inset {
             background: var(--inset);
             border-radius: 0.75rem;
-            box-shadow: 
-                inset 0 2px 8px rgba(0,0,0,0.8),
-                0 1px 1px var(--highlight);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 1px var(--highlight);
         }
 
-        /* Skeuomorphic Button (Convex) */
         .skeuo-button {
             background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
             border: 1px solid #0f172a;
-            box-shadow: 
-                0 4px 6px -1px rgba(0,0,0,0.4),
-                inset 0 1px 1px rgba(255,255,255,0.1);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1);
             transition: all 0.1s ease;
         }
         .skeuo-button:active {
             transform: translateY(1px);
-            box-shadow: 
-                0 1px 2px rgba(0,0,0,0.4),
-                inset 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 2px 4px rgba(0,0,0,0.4);
         }
 
         .lang-fi [data-lang="en"] { display: none; }
         .lang-en [data-lang="fi"] { display: none; }
+
+        /* CSS Visualization Animations */
+        @keyframes slideIn {
+            0% { transform: translateX(300px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes splitL {
+            0% { transform: translateX(0); }
+            100% { transform: translate(-20px, 0); }
+        }
+        @keyframes splitR {
+            0% { transform: translateX(0); }
+            100% { transform: translate(20px, 0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.2s ease-in-out infinite; }
     </style>
 </head>
 <body class="font-sans antialiased lang-en" id="body-tag">
 
-    <!-- 3D Visualization Section -->
-    <div id="canvas-container">
-        <div class="absolute top-6 right-6 z-20 flex gap-4">
-            <button id="lang-toggle" onclick="toggleLanguage()" class="skeuo-button text-white text-xs font-bold py-2.5 px-6 rounded-full">
+    <!-- Header / Navigation -->
+    <nav class="max-w-5xl mx-auto px-8 py-6 flex justify-between items-center">
+        <div class="flex gap-4">
+            <button onclick="toggleLanguage()" class="skeuo-button text-white text-xs font-bold py-2.5 px-6 rounded-full">
                 <span data-lang="en">Suomeksi</span>
                 <span data-lang="fi">In English</span>
             </button>
-            <a href="nontechnical.html" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-6 rounded-full transition-all shadow-[0_4px_10px_rgba(2,132,199,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] flex items-center gap-2 border border-sky-700">
+            <a href="nontechnical.html" class="skeuo-button text-sky-400 text-xs font-bold py-2.5 px-6 rounded-full flex items-center gap-2">
                 <span data-lang="en">Simple Guide</span>
                 <span data-lang="fi">Selkokielinen opas</span>
-                <span>&rarr;</span>
             </a>
         </div>
-        <div class="absolute top-6 left-6 z-10 skeuo-panel p-6 backdrop-blur-md max-w-sm pointer-events-none">
-            <h1 class="text-xl font-black text-sky-400 uppercase tracking-tighter italic">
-                <span data-lang="en">Schema Evolution</span>
-                <span data-lang="fi">Datan Muodonmuutos</span>
-            </h1>
-            <div class="w-12 h-1 bg-sky-500/50 my-2 rounded-full"></div>
-            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">
-                <span data-lang="en">Cosmos DB Migration Engine</span>
-                <span data-lang="fi">Cosmos DB Migraatiokone</span>
-            </p>
-        </div>
-        <div id="three-canvas" class="w-full h-full"></div>
-    </div>
+        <button onclick="openModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-6 rounded-full shadow-lg border border-sky-700 flex items-center gap-2 transition-all">
+            <span class="text-lg">📽️</span>
+            <span data-lang="en">3D Simulation</span>
+            <span data-lang="fi">3D-Simulaatio</span>
+        </button>
+    </nav>
 
-    <!-- Content Section -->
-    <main class="max-w-5xl mx-auto px-8 py-16">
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-8 py-8 space-y-12">
         
-        <header class="mb-16 skeuo-panel p-10 border-l-8 border-l-sky-500">
+        <!-- CSS-Based Visualizer (Always Visible) -->
+        <section class="skeuo-panel p-10 overflow-hidden relative min-h-[400px] flex flex-col items-center justify-center">
+            <h3 class="absolute top-6 left-6 text-xs font-black text-slate-500 uppercase tracking-[0.3em]">
+                <span data-lang="en">Live Logic Stream</span>
+                <span data-lang="fi">Logiikkavirta</span>
+            </h3>
+
+            <!-- The "Wall" -->
+            <div class="relative w-full max-w-2xl h-48 skeuo-inset flex items-center justify-center gap-12 border-x-8 border-slate-800">
+                <!-- Old Slot -->
+                <div id="css-old-slot" class="w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-[10px] font-black text-slate-700 transition-all duration-500">
+                    NAME SLOT
+                </div>
+                <!-- New Slots (Hidden initially) -->
+                <div id="css-new-slots" class="hidden gap-4 transition-all duration-500">
+                    <div class="w-24 h-24 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-[10px] font-black text-sky-900/50">FIRST</div>
+                    <div class="w-24 h-24 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-[10px] font-black text-sky-900/50">LAST</div>
+                </div>
+
+                <!-- The Moving Data -->
+                <div id="css-data-container" class="absolute right-0 translate-x-full transition-all duration-1000 ease-in-out">
+                    <!-- Legacy Block -->
+                    <div id="css-block-old" class="w-40 h-20 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800">
+                        NAME
+                    </div>
+                    <!-- New Blocks -->
+                    <div id="css-blocks-new" class="hidden gap-2">
+                        <div class="w-18 h-20 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-xs border-b-4 border-emerald-800 px-2">FIRST</div>
+                        <div class="w-18 h-20 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-xs border-b-4 border-emerald-800 px-2">LAST</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p id="css-status" class="text-sky-400 font-black uppercase tracking-widest text-sm italic">Initializing...</p>
+            </div>
+        </section>
+
+        <!-- Technical Content -->
+        <header class="skeuo-panel p-10 border-l-8 border-l-sky-500">
             <h2 class="text-4xl font-black tracking-tighter text-white mb-4 uppercase italic">
                 <span data-lang="en">Migration Strategy</span>
                 <span data-lang="fi">Migraatiostrategia</span>
@@ -121,106 +150,65 @@
             </p>
         </header>
 
-        <section class="grid md:grid-cols-2 gap-10 mb-20">
-            <div class="skeuo-panel p-8 group transition-transform hover:-translate-y-1">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
-                    <h3 class="text-orange-400 font-black text-sm uppercase tracking-widest">
-                        <span data-lang="en">Legacy (v1)</span>
-                        <span data-lang="fi">Vanha liitto (v1)</span>
-                    </h3>
-                </div>
+        <section class="grid md:grid-cols-2 gap-10">
+            <div class="skeuo-panel p-8">
+                <h3 class="text-orange-400 font-black text-sm uppercase tracking-widest mb-6">Legacy (v1)</h3>
                 <div class="skeuo-inset p-6 font-mono text-sm text-emerald-400/80">
-<pre>
-{
+<pre>{
   "id": "user_101",
   "name": "Jane Smith",
-  "type": "user",
   "version": 1
 }</pre>
                 </div>
-                <p class="mt-6 text-sm text-slate-400 leading-relaxed font-medium">
-                    <span data-lang="en">A monolithic string field that lacks granularity, making sorting or filtering by last name expensive and complex.</span>
-                    <span data-lang="fi">Yksi iso pötkö tekstiä – kun sieltä pitää joku Smith löytää, niin siinä onkin työtä kuin "neulan etsimisessä heinäsuovasta".</span>
-                </p>
             </div>
-
-            <div class="skeuo-panel p-8 group transition-transform hover:-translate-y-1">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-                    <h3 class="text-emerald-400 font-black text-sm uppercase tracking-widest">
-                        <span data-lang="en">Target (v2)</span>
-                        <span data-lang="fi">Uusi ja uljas (v2)</span>
-                    </h3>
-                </div>
+            <div class="skeuo-panel p-8">
+                <h3 class="text-emerald-400 font-black text-sm uppercase tracking-widest mb-6">Target (v2)</h3>
                 <div class="skeuo-inset p-6 font-mono text-sm text-emerald-400">
-<pre>
-{
+<pre>{
   "id": "user_101",
   "firstname": "Jane",
   "surname": "Smith",
-  "type": "user",
   "version": 2
 }</pre>
                 </div>
-                <p class="mt-6 text-sm text-slate-400 leading-relaxed font-medium">
-                    <span data-lang="en">Decomposed fields allowing for efficient indexing, better searchability, and alignment with modern identity standards.</span>
-                    <span data-lang="fi">Tieto on nyt nätisti lokeroitu. Kyllä nyt kelpaa, on "palaset kohdallaan kuin palapelissä".</span>
-                </p>
             </div>
         </section>
 
-        <article class="skeuo-panel p-10 space-y-12">
-            <div>
-                <h2 class="text-2xl font-black text-white mb-6 uppercase tracking-tight italic">
-                    <span data-lang="en">The Challenge</span>
-                    <span data-lang="fi">Suuri Savotta</span>
-                </h2>
-                <div class="skeuo-inset p-8 text-slate-300 leading-relaxed font-medium">
-                    <span data-lang="en">In a globally distributed NoSQL database, you often face a "trilemma": massive data volume, high request load, and limited write throughput. A "big bang" update is rarely feasible.</span>
-                    <span data-lang="fi">Kun dataa on kuin meren mutaa ja käyttäjiä riittää, ei voi vain "vetää piuhaa seinästä". "Suo siellä, vetelä täällä" – jos teet liian nopeasti, paukkuvat resurssit; jos et tee ollenkaan, data mätnee.</span>
-                </div>
-            </div>
-
+        <article class="skeuo-panel p-10 space-y-8">
+            <h3 class="text-2xl font-black text-white uppercase italic tracking-tight">Best Practices</h3>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="space-y-4">
-                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400">1</div>
-                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Schema-on-Read</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Update your DAL to be polymorphic. If <code>firstname</code> is missing, parse <code>name</code> on-the-fly.</span>
-                        <span data-lang="fi">Opetetaan koodi lukemaan kumpaakin muotoa. Jos etunimeä ei löydy, koodi ei hätkähdä, vaan "leipoo" sen vanhasta nimestä.</span>
-                    </p>
+                <div class="skeuo-inset p-6 space-y-3">
+                    <span class="text-sky-500 font-black">01</span>
+                    <h4 class="text-white font-bold text-xs uppercase">Schema-on-Read</h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">Update DAL to handle both versions. Parse 'name' if 'firstname' is missing.</p>
                 </div>
-                <div class="space-y-4">
-                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400">2</div>
-                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Change Feed</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Leverage the Change Feed. As documents are touched, a background process converts them to v2.</span>
-                        <span data-lang="fi">Käytetään "robottia" taustalla. Kun joku koskee tietoon, robotti päivittää sen hiljaa uuteen uskoon.</span>
-                    </p>
+                <div class="skeuo-inset p-6 space-y-3">
+                    <span class="text-sky-500 font-black">02</span>
+                    <h4 class="text-white font-bold text-xs uppercase">Change Feed</h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">Background process listens to updates and migrates records to v2 on-the-fly.</p>
                 </div>
-                <div class="space-y-4">
-                    <div class="w-10 h-10 skeuo-button rounded-lg flex items-center justify-center font-black text-sky-400">3</div>
-                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Dual Write</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        <span data-lang="en">Write both formats temporarily. Once the collection is updated, decommission legacy paths.</span>
-                        <span data-lang="fi">Kirjoitetaan vähän aikaa kumpaankin muotoon. Kun koko konkkaronkka on päivitetty, voidaan vanha koodi "heittää romukoppaan".</span>
-                    </p>
+                <div class="skeuo-inset p-6 space-y-3">
+                    <span class="text-sky-500 font-black">03</span>
+                    <h4 class="text-white font-bold text-xs uppercase">Dual Write</h4>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">Temporarily write to both fields until migration is confirmed complete.</p>
                 </div>
             </div>
         </article>
-
-        <footer class="mt-20 pt-8 border-t-2 border-slate-800 flex justify-between items-center text-slate-500 text-xs font-bold uppercase tracking-widest">
-            <p>
-                <span data-lang="en">Architectural Visualization System</span>
-                <span data-lang="fi">Arkkitehtuurin Hahmotusjärjestelmä</span>
-            </p>
-            <a href="nontechnical.html" class="text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-2">
-                <span data-lang="en">Switch to Simple Guide &rarr;</span>
-                <span data-lang="fi">Siirry selkokieliseen oppaaseen &rarr;</span>
-            </a>
-        </footer>
     </main>
+
+    <!-- 3D Simulation Modal -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-8">
+        <div class="skeuo-panel w-full max-w-6xl h-[80vh] flex flex-col overflow-hidden relative">
+            <div class="p-4 border-b border-slate-700 flex justify-between items-center">
+                <h3 class="text-sky-400 font-black uppercase text-xs tracking-widest">Advanced 3D Simulation Environment</h3>
+                <button onclick="closeModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white">&times;</button>
+            </div>
+            <div id="three-canvas" class="flex-grow bg-black"></div>
+            <div class="absolute bottom-6 left-6 p-4 skeuo-panel bg-slate-900/80 pointer-events-none">
+                <p class="text-[10px] text-slate-500 font-black uppercase tracking-tighter">Physics: Enabled | Lighting: Enhanced</p>
+            </div>
+        </div>
+    </div>
 
     <script>
         function setLanguage(lang) {
@@ -233,226 +221,126 @@
         }
         const savedLang = localStorage.getItem('preferred-lang') || 'en';
         setLanguage(savedLang);
+
+        function openModal() { document.getElementById('modal-overlay').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+
+        // CSS Animation Controller
+        const statusEl = document.getElementById('css-status');
+        const container = document.getElementById('css-data-container');
+        const oldBlock = document.getElementById('css-block-old');
+        const newBlocks = document.getElementById('css-blocks-new');
+        const oldSlot = document.getElementById('css-old-slot');
+        const newSlots = document.getElementById('css-new-slots');
+
+        const states = [
+            { text_en: "Legacy: Valid Structure", text_fi: "Vanha muoto: Toimii vielä", action: () => {
+                oldSlot.classList.remove('hidden'); newSlots.classList.add('hidden');
+                oldBlock.classList.remove('hidden'); newBlocks.classList.add('hidden');
+                container.style.transform = 'translateX(0)';
+            }},
+            { text_en: "System Upgrade: New Schema Required", text_fi: "Päivitys: Uusi skeema vaaditaan", action: () => {
+                container.style.transform = 'translateX(300px)';
+                setTimeout(() => {
+                    oldSlot.classList.add('hidden'); newSlots.classList.remove('hidden');
+                    newSlots.classList.add('flex');
+                }, 500);
+            }},
+            { text_en: "Error: Schema Mismatch!", text_fi: "Virhe: Skeemaristiriita!", action: () => {
+                container.style.transform = 'translateX(60px)';
+                setTimeout(() => container.classList.add('animate-shake'), 1000);
+            }},
+            { text_en: "Migrating Record...", text_fi: "Muunnetaan tietoa...", action: () => {
+                container.classList.remove('animate-shake');
+                container.style.transform = 'translateX(200px)';
+                setTimeout(() => {
+                    oldBlock.classList.add('hidden'); newBlocks.classList.remove('hidden');
+                    newBlocks.classList.add('flex');
+                }, 500);
+            }},
+            { text_en: "Success: Optimized Delivery", text_fi: "Valmis: Optimoitu muoto", action: () => {
+                container.style.transform = 'translateX(-300px)';
+            }}
+        ];
+
+        let currState = 0;
+        setInterval(() => {
+            const s = states[currState];
+            const lang = localStorage.getItem('preferred-lang') || 'en';
+            statusEl.innerText = s[`text_${lang}`];
+            s.action();
+            currState = (currState + 1) % states.length;
+        }, 3000);
     </script>
 
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        // Scene Setup
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x020617);
+        scene.background = new THREE.Color(0x0a0f1e);
         const container = document.getElementById('three-canvas');
-        const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
         camera.position.set(12, 10, 18);
-        camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(renderer.domElement);
 
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
         controls.enableZoom = false;
-        controls.enablePan = false;
 
-        // Realistic Lighting
-        scene.add(new THREE.AmbientLight(0xffffff, 0.2));
-        
-        const mainLight = new THREE.SpotLight(0xffffff, 1.5);
-        mainLight.position.set(10, 20, 10);
-        mainLight.castShadow = true;
-        mainLight.shadow.mapSize.width = 1024;
-        mainLight.shadow.mapSize.height = 1024;
-        scene.add(mainLight);
+        // BRIGHT LIGHTING
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const light = new THREE.DirectionalLight(0xffffff, 1.5);
+        light.position.set(10, 20, 10);
+        light.castShadow = true;
+        scene.add(light);
 
-        const fillLight = new THREE.PointLight(0x38bdf8, 0.5);
-        fillLight.position.set(-10, 5, 5);
-        scene.add(fillLight);
+        const fill = new THREE.PointLight(0x38bdf8, 2);
+        fill.position.set(-5, 5, 5);
+        scene.add(fill);
 
-        // Floor (The Desk)
-        const floorGeo = new THREE.PlaneGeometry(100, 100);
-        const floorMat = new THREE.MeshStandardMaterial({ 
-            color: 0x1e293b, 
-            roughness: 0.1, 
-            metalness: 0.5 
-        });
-        const floor = new THREE.Mesh(floorGeo, floorMat);
-        floor.rotation.x = -Math.PI / 2;
+        // Floor
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:0x1e293b}));
+        floor.rotation.x = -Math.PI/2;
         floor.position.y = -3;
         floor.receiveShadow = true;
         scene.add(floor);
 
-        // Materials
-        const oldMat = new THREE.MeshStandardMaterial({ 
-            color: 0xf97316, 
-            roughness: 0.3, 
-            metalness: 0.2 
-        });
-        const newMat = new THREE.MeshStandardMaterial({ 
-            color: 0x10b981, 
-            roughness: 0.3, 
-            metalness: 0.2 
-        });
-        const wallMat = new THREE.MeshStandardMaterial({ 
-            color: 0x334155, 
-            roughness: 0.2, 
-            metalness: 0.8 
-        });
-        const slotMat = new THREE.MeshBasicMaterial({ color: 0x020617 });
+        const oldMat = new THREE.MeshStandardMaterial({color: 0xf97316});
+        const newMat = new THREE.MeshStandardMaterial({color: 0x10b981});
+        const wallMat = new THREE.MeshStandardMaterial({color: 0x334155, metalness: 0.8});
 
-        // Wall with Slots
-        const wallGroup = new THREE.Group();
-        scene.add(wallGroup);
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
+        wall.castShadow = true;
+        scene.add(wall);
 
-        const wallBase = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
-        wallBase.castShadow = true;
-        wallBase.receiveShadow = true;
-        wallGroup.add(wallBase);
-
-        const oldSlot = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 3.2), slotMat);
-        oldSlot.position.set(0, 0, 0);
-        wallGroup.add(oldSlot);
-
-        const newSlot1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.5), slotMat);
-        newSlot1.position.set(0, 0, -1);
-        newSlot1.visible = false;
-        wallGroup.add(newSlot1);
-
-        const newSlot2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.5), slotMat);
-        newSlot2.position.set(0, 0, 1);
-        newSlot2.visible = false;
-        wallGroup.add(newSlot2);
-
-        // Labels
-        function createLabel(text) {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = 256;
-            canvas.height = 64;
-            ctx.fillStyle = '#38bdf8';
-            ctx.font = 'Bold 48px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText(text, 128, 48);
-            const tex = new THREE.CanvasTexture(canvas);
-            const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-            const geo = new THREE.PlaneGeometry(2.5, 0.6);
-            return new THREE.Mesh(geo, mat);
-        }
-
-        const labelOld = createLabel("NAME");
-        labelOld.position.set(0.6, 1.8, 0);
-        labelOld.rotation.y = Math.PI / 2;
-        wallGroup.add(labelOld);
-
-        const labelFirst = createLabel("FIRST");
-        labelFirst.position.set(0.6, 1.8, -1);
-        labelFirst.rotation.y = Math.PI / 2;
-        labelFirst.visible = false;
-        wallGroup.add(labelFirst);
-
-        const labelLast = createLabel("LAST");
-        labelLast.position.set(0.6, 1.8, 1);
-        labelLast.rotation.y = Math.PI / 2;
-        labelLast.visible = false;
-        wallGroup.add(labelLast);
-
-        // Objects
         const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 3), oldMat);
-        bigBox.position.set(10, 0, 0);
         bigBox.castShadow = true;
         scene.add(bigBox);
 
-        const smallBox1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
-        smallBox1.position.set(10, 0, -1);
-        smallBox1.visible = false;
-        smallBox1.castShadow = true;
-        scene.add(smallBox1);
+        const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
+        const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
+        s1.visible = s2.visible = false;
+        scene.add(s1, s2);
 
-        const smallBox2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
-        smallBox2.position.set(10, 0, 1);
-        smallBox2.visible = false;
-        smallBox2.castShadow = true;
-        scene.add(smallBox2);
-
-        // Logic
-        let state = 'old-fit'; 
-        let timer = 0;
-
+        let t = 0;
         function animate() {
             requestAnimationFrame(animate);
-            timer += 0.01;
-
-            if (state === 'old-fit') {
-                bigBox.position.x -= 0.08;
-                if (bigBox.position.x < -6) {
-                    state = 'reset-for-fail';
-                    timer = 0;
-                }
-            } else if (state === 'reset-for-fail') {
-                bigBox.position.x = 10;
-                oldSlot.visible = false;
-                labelOld.visible = false;
-                newSlot1.visible = true;
-                newSlot2.visible = true;
-                labelFirst.visible = true;
-                labelLast.visible = true;
-                state = 'mismatch';
-            } else if (state === 'mismatch') {
-                bigBox.position.x -= 0.08;
-                if (bigBox.position.x < 1.8) {
-                    bigBox.position.x = 1.8;
-                    bigBox.position.z = Math.sin(timer * 60) * 0.15;
-                    if (timer > 2) {
-                        state = 'split';
-                        timer = 0;
-                    }
-                }
-            } else if (state === 'split') {
-                bigBox.visible = false;
-                smallBox1.visible = true;
-                smallBox2.visible = true;
-                smallBox1.position.x = 1.8;
-                smallBox2.position.x = 1.8;
-                state = 'new-fit';
-            } else if (state === 'new-fit') {
-                smallBox1.position.x -= 0.08;
-                smallBox2.position.x -= 0.08;
-                if (smallBox1.position.x < -6) {
-                    state = 'loop-reset';
-                    timer = 0;
-                }
-            } else if (state === 'loop-reset') {
-                if (timer > 1.5) {
-                    oldSlot.visible = true;
-                    labelOld.visible = true;
-                    newSlot1.visible = false;
-                    newSlot2.visible = false;
-                    labelFirst.visible = false;
-                    labelLast.visible = false;
-                    bigBox.visible = true;
-                    bigBox.position.set(10, 0, 0);
-                    smallBox1.visible = false;
-                    smallBox2.visible = false;
-                    state = 'old-fit';
-                    timer = 0;
-                }
-            }
-
-            controls.update();
+            t += 0.01;
+            bigBox.position.x = Math.sin(t) * 10;
+            bigBox.rotation.y += 0.01;
             renderer.render(scene, camera);
         }
+        animate();
 
         window.addEventListener('resize', () => {
+            renderer.setSize(container.clientWidth, container.clientHeight);
             camera.aspect = container.clientWidth / container.clientHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
         });
-
-        animate();
     </script>
 </body>
 </html>
