@@ -17,18 +17,35 @@
         body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
         canvas { display: block; }
         #canvas-container { position: relative; height: 60vh; width: 100%; border-bottom: 1px solid #1e293b; }
+        .lang-fi [data-lang="en"] { display: none; }
+        .lang-en [data-lang="fi"] { display: none; }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased lang-en" id="body-tag">
 
     <!-- 3D Visualization Section -->
     <div id="canvas-container">
+        <div class="absolute top-4 right-4 z-20 flex gap-2">
+            <button onclick="setLanguage('en')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-l-full border-r border-slate-700 transition-all shadow-lg">EN</button>
+            <button onclick="setLanguage('fi')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-r-full transition-all shadow-lg">FI</button>
+            <a href="index.html" class="ml-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg flex items-center gap-2">
+                <span data-lang="en">Technical Guide</span>
+                <span data-lang="fi">Tekninen opas</span>
+                <span>&rarr;</span>
+            </a>
+        </div>
         <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-6 rounded-lg border border-slate-700 backdrop-blur-sm max-w-sm">
-            <h1 class="text-xl font-bold text-sky-400">Making Data Smarter</h1>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Watch how we turn <span class="text-orange-400 font-semibold">Messy Tags</span> into <span class="text-emerald-400 font-semibold">Organized Folders</span> without stopping the work.</p>
+            <h1 class="text-xl font-bold text-sky-400">
+                <span data-lang="en">Making Data Smarter</span>
+                <span data-lang="fi">Järki käteen tiedonhallinnassa</span>
+            </h1>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                <span data-lang="en">Watch how we turn <span class="text-orange-400 font-semibold">Messy Tags</span> into <span class="text-emerald-400 font-semibold">Organized Folders</span> without stopping the work.</span>
+                <span data-lang="fi">Katsotaanpa kuinka <span class="text-orange-400 font-semibold">"sekasotku"</span> muuttuu <span class="text-emerald-400 font-semibold">"järjestykseksi"</span> ilman että työt seisovat.</span>
+            </p>
             <div class="mt-4 flex gap-4 text-xs font-medium">
-                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> Old Way</span>
-                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> New & Better</span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> <span data-lang="en">Old Way</span><span data-lang="fi">Entisvanhaan</span></span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> <span data-lang="en">New & Better</span><span data-lang="fi">Parempi huominen</span></span>
             </div>
         </div>
         <div id="three-canvas"></div>
@@ -38,8 +55,14 @@
     <main class="max-w-4xl mx-auto px-6 py-16">
         
         <header class="mb-16 text-center">
-            <h2 class="text-4xl font-extrabold text-white mb-4">The "Address Book" Problem</h2>
-            <p class="text-xl text-slate-400 max-w-2xl mx-auto italic">How do you reorganize a billion-page book while people are still trying to read it?</p>
+            <h2 class="text-4xl font-extrabold text-white mb-4">
+                <span data-lang="en">The "Address Book" Problem</span>
+                <span data-lang="fi">"Osoitekirja ja kadonnut tieto"</span>
+            </h2>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto italic">
+                <span data-lang="en">How do you reorganize a billion-page book while people are still trying to read it?</span>
+                <span data-lang="fi">Kuinka järjestät miljoonan sivun opuksen uusiksi, kun lukijoilla on "kiire kuin kukkopojalla"?</span>
+            </p>
         </header>
 
         <section class="grid md:grid-cols-2 gap-12 mb-20">
@@ -47,15 +70,27 @@
                 <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mb-6">
                     <span class="text-2xl">📦</span>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-4">The Old Way: "Full Name"</h3>
-                <p class="text-slate-400 leading-relaxed">Imagine a drawer full of files where names are written like <strong>"John Jacob Smith"</strong>. If you want to find everyone with the last name <strong>"Smith"</strong>, you have to read every single folder from start to finish. It's slow and frustrating.</p>
+                <h3 class="text-xl font-bold text-white mb-4">
+                    <span data-lang="en">The Old Way: "Full Name"</span>
+                    <span data-lang="fi">Vanha liitto: "Koko nimi yhdellä rivillä"</span>
+                </h3>
+                <p class="text-slate-400 leading-relaxed">
+                    <span data-lang="en">Imagine a drawer full of files where names are written like <strong>"John Jacob Smith"</strong>. If you want to find everyone with the last name <strong>"Smith"</strong>, you have to read every single folder from start to finish. It's slow and frustrating.</span>
+                    <span data-lang="fi">Kuvittele arkisto, jossa kaikki nimet on kirjoitettu yhteen putkeen. Jos etsit tiettyä sukunimeä, joudut käymään läpi jokaisen lapun. Se on "työtä kuin muurahaisella" – hidasta ja hermoja raastavaa.</span>
+                </p>
             </div>
             <div class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500/50 transition-colors">
                 <div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center mb-6">
                     <span class="text-2xl">🗂️</span>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-4">The New Way: "First & Last"</h3>
-                <p class="text-slate-400 leading-relaxed">Now imagine splitting that label into two boxes: <strong>First Name</strong> and <strong>Last Name</strong>. Finding all the "Smiths" is now instant. The data is smarter, faster, and much more useful for the business.</p>
+                <h3 class="text-xl font-bold text-white mb-4">
+                    <span data-lang="en">The New Way: "First & Last"</span>
+                    <span data-lang="fi">Uusi aika: "Etu- ja sukunimi erikseen"</span>
+                </h3>
+                <p class="text-slate-400 leading-relaxed">
+                    <span data-lang="en">Now imagine splitting that label into two boxes: <strong>First Name</strong> and <strong>Last Name</strong>. Finding all the "Smiths" is now instant. The data is smarter, faster, and much more useful for the business.</span>
+                    <span data-lang="fi">Nyt nimet on jaettu omiin lokeroihinsa. Sukunimen löytäminen on salamannopeaa. Kyllä nyt kelpaa, on "palaset kohdallaan kuin palapelissä" ja homma rokkaa!</span>
+                </p>
             </div>
         </section>
 
@@ -63,34 +98,69 @@
             <div>
                 <h3 class="text-2xl font-bold text-sky-400 mb-6 flex items-center gap-3">
                     <span class="bg-sky-500/10 p-2 rounded-lg">🚧</span>
-                    Why can't we just fix it all at once?
+                    <span data-lang="en">Why can't we just fix it all at once?</span>
+                    <span data-lang="fi">Miksi ei laiteta kaikkea kerralla kuntoon?</span>
                 </h3>
                 <p class="text-slate-300 text-lg leading-relaxed">
-                    If we have millions of users, "fixing it all at once" is like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system, and we can't afford to slow it down for our customers.
+                    <span data-lang="en">If we have millions of users, "fixing it all at once" is like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system, and we can't afford to slow it down for our customers.</span>
+                    <span data-lang="fi">Kun käyttäjiä on miljoonia, remontti on kuin "vaihtaisi renkaita liikkuvasta autosta". Ei voida vetää piuhoja seinästä, eikä kukaan halua odotella, kun "kello käy eikä kukaan pysäytä".</span>
                 </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">1. The "Translator"</h4>
-                    <p class="text-sm text-slate-400">We teach our apps to be bilingual. If they see an old "monolithic" name, they automatically translate it into the new format in their head so the user never sees a mistake.</p>
+                    <h4 class="text-white font-bold mb-3">
+                        <span data-lang="en">1. The "Translator"</span>
+                        <span data-lang="fi">1. "Kielenkääntäjä"</span>
+                    </h4>
+                    <p class="text-sm text-slate-400">
+                        <span data-lang="en">We teach our apps to be bilingual. If they see an old "monolithic" name, they automatically translate it into the new format in their head so the user never sees a mistake.</span>
+                        <span data-lang="fi">Opetetaan sovellus ymmärtämään kumpaakin tapaa. Se on "monitaituri" – jos se näkee vanhan nimen, se kääntää sen lennosta uudeksi ilman että kukaan huomaa mitään.</span>
+                    </p>
                 </div>
                 <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">2. The "Background Workers"</h4>
-                    <p class="text-sm text-slate-400">While everyone is busy using the app, we have "robots" working behind the scenes. Every time a record is touched, the robot quietly updates the label to the new version.</p>
+                    <h4 class="text-white font-bold mb-3">
+                        <span data-lang="en">2. The "Background Workers"</span>
+                        <span data-lang="fi">2. "Yötyöläiset"</span>
+                    </h4>
+                    <p class="text-sm text-slate-400">
+                        <span data-lang="en">While everyone is busy using the app, we have "robots" working behind the scenes. Every time a record is touched, the robot quietly updates the label to the new version.</span>
+                        <span data-lang="fi">Sillä aikaa kun ihmiset käyttävät palvelua, meillä on "ahkerat robotit" työssä taustalla. "Hiljaa hyvää tulee" – jokainen tieto päivittyy kuin itsestään ajan kanssa.</span>
+                    </p>
                 </div>
                 <div class="p-6">
-                    <h4 class="text-white font-bold mb-3">3. No Downtime</h4>
-                    <p class="text-sm text-slate-400">By doing this slowly and carefully, we improve the entire system without ever hitting a "maintenance" screen or causing a glitch for our users.</p>
+                    <h4 class="text-white font-bold mb-3">
+                        <span data-lang="en">3. No Downtime</span>
+                        <span data-lang="fi">3. Ei katkoja</span>
+                    </h4>
+                    <p class="text-sm text-slate-400">
+                        <span data-lang="en">By doing this slowly and carefully, we improve the entire system without ever hitting a "maintenance" screen or causing a glitch for our users.</span>
+                        <span data-lang="fi">Näin homma etenee vakaasti kuin "juna raiteillaan". Ei tule katkoja, eikä kukaan joudu "huutamaan kuin syötävä" kesken kaiken.</span>
+                    </p>
                 </div>
             </div>
         </article>
 
         <footer class="mt-24 pt-8 border-t border-slate-800 flex justify-between items-center text-slate-500 text-sm">
-            <p>Data Strategy for Everyone</p>
-            <a href="index.html" class="text-sky-400 hover:underline">Switch to Technical Version &rarr;</a>
+            <p>
+                <span data-lang="en">Data Strategy for Everyone</span>
+                <span data-lang="fi">Tietostrategiaa kaikille kielellä jota ymmärtää</span>
+            </p>
+            <a href="index.html" class="text-sky-400 hover:underline">
+                <span data-lang="en">Switch to Technical Version &rarr;</span>
+                <span data-lang="fi">Siirry tekniseen oppaaseen &rarr;</span>
+            </a>
         </footer>
     </main>
+
+    <script>
+        function setLanguage(lang) {
+            document.getElementById('body-tag').className = 'font-sans antialiased lang-' + lang;
+            localStorage.setItem('preferred-lang', lang);
+        }
+        const savedLang = localStorage.getItem('preferred-lang') || 'en';
+        setLanguage(savedLang);
+    </script>
 
     <script type="module">
         import * as THREE from 'three';

@@ -17,25 +17,35 @@
         body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
         canvas { display: block; }
         #canvas-container { position: relative; height: 60vh; width: 100%; border-bottom: 1px solid #1e293b; }
-        .label-overlay { position: absolute; pointer-events: none; font-family: sans-serif; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; }
+        .lang-fi [data-lang="en"] { display: none; }
+        .lang-en [data-lang="fi"] { display: none; }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased lang-en" id="body-tag">
 
     <!-- 3D Visualization Section -->
     <div id="canvas-container">
-        <div class="absolute top-4 right-4 z-10">
-            <a href="nontechnical.html" class="bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg flex items-center gap-2">
-                <span>Simple Guide</span>
+        <div class="absolute top-4 right-4 z-20 flex gap-2">
+            <button onclick="setLanguage('en')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-l-full border-r border-slate-700 transition-all shadow-lg">EN</button>
+            <button onclick="setLanguage('fi')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-r-full transition-all shadow-lg">FI</button>
+            <a href="nontechnical.html" class="ml-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg flex items-center gap-2">
+                <span data-lang="en">Simple Guide</span>
+                <span data-lang="fi">Selkokielinen opas</span>
                 <span>&rarr;</span>
             </a>
         </div>
         <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-4 rounded-lg border border-slate-700 backdrop-blur-sm">
-            <h1 class="text-xl font-bold text-sky-400">Schema Evolution in Motion</h1>
-            <p class="text-sm text-slate-400">Visualizing the transition from <span class="text-orange-400">"name"</span> to <span class="text-emerald-400">"firstname + surname"</span></p>
+            <h1 class="text-xl font-bold text-sky-400">
+                <span data-lang="en">Schema Evolution in Motion</span>
+                <span data-lang="fi">Tietomallin muodonmuutos</span>
+            </h1>
+            <p class="text-sm text-slate-400">
+                <span data-lang="en">Visualizing the transition from <span class="text-orange-400">"name"</span> to <span class="text-emerald-400">"firstname + surname"</span></span>
+                <span data-lang="fi">Havainnollistetaan siirtymää <span class="text-orange-400">"nimestä"</span> kohti <span class="text-emerald-400">"etu- ja sukunimeä"</span></span>
+            </p>
             <div class="mt-2 flex gap-4 text-xs">
-                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> Legacy</span>
-                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> Migrated</span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> <span data-lang="en">Legacy</span><span data-lang="fi">Muinaismuisto</span></span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> <span data-lang="en">Migrated</span><span data-lang="fi">Nykyaikaistettu</span></span>
             </div>
         </div>
         <div id="three-canvas"></div>
@@ -45,13 +55,22 @@
     <main class="max-w-4xl mx-auto px-6 py-12">
         
         <header class="mb-12 border-l-4 border-sky-500 pl-6">
-            <h2 class="text-4xl font-extrabold tracking-tight text-white mb-2">Azure Cosmos DB Migration Strategy</h2>
-            <p class="text-lg text-slate-400">Scaling schema changes in NoSQL environments without downtime.</p>
+            <h2 class="text-4xl font-extrabold tracking-tight text-white mb-2">
+                <span data-lang="en">Azure Cosmos DB Migration Strategy</span>
+                <span data-lang="fi">Azure Cosmos DB: Tietokannan täysremontti</span>
+            </h2>
+            <p class="text-lg text-slate-400">
+                <span data-lang="en">Scaling schema changes in NoSQL environments without downtime.</span>
+                <span data-lang="fi">Skaalattavat skeemamuutokset ilman, että homma menee ihan "päin prinkkalaa".</span>
+            </p>
         </header>
 
         <section class="grid md:grid-cols-2 gap-8 mb-16">
             <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
-                <h3 class="text-orange-400 font-mono text-sm mb-4 uppercase tracking-widest">Legacy Structure (v1)</h3>
+                <h3 class="text-orange-400 font-mono text-sm mb-4 uppercase tracking-widest">
+                    <span data-lang="en">Legacy Structure (v1)</span>
+                    <span data-lang="fi">Vanha liitto (v1)</span>
+                </h3>
                 <pre class="bg-slate-950 p-4 rounded text-sm text-slate-300">
 {
   "id": "user_101",
@@ -59,10 +78,16 @@
   "type": "user",
   "version": 1
 }</pre>
-                <p class="mt-4 text-sm text-slate-400">A monolithic string field that lacks granularity, making sorting or filtering by last name expensive and complex.</p>
+                <p class="mt-4 text-sm text-slate-400">
+                    <span data-lang="en">A monolithic string field that lacks granularity, making sorting or filtering by last name expensive and complex.</span>
+                    <span data-lang="fi">Yksi iso pötkö tekstiä – kun sieltä pitää joku Smith löytää, niin siinä onkin työtä kuin "neulan etsimisessä heinäsuovasta".</span>
+                </p>
             </div>
             <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
-                <h3 class="text-emerald-400 font-mono text-sm mb-4 uppercase tracking-widest">Target Structure (v2)</h3>
+                <h3 class="text-emerald-400 font-mono text-sm mb-4 uppercase tracking-widest">
+                    <span data-lang="en">Target Structure (v2)</span>
+                    <span data-lang="fi">Uusi ja uljas (v2)</span>
+                </h3>
                 <pre class="bg-slate-950 p-4 rounded text-sm text-slate-300">
 {
   "id": "user_101",
@@ -71,55 +96,108 @@
   "type": "user",
   "version": 2
 }</pre>
-                <p class="mt-4 text-sm text-slate-400">Decomposed fields allowing for efficient indexing, better searchability, and alignment with modern identity standards.</p>
+                <p class="mt-4 text-sm text-slate-400">
+                    <span data-lang="en">Decomposed fields allowing for efficient indexing, better searchability, and alignment with modern identity standards.</span>
+                    <span data-lang="fi">Tieto on nyt nätisti lokeroitu. Kyllä nyt kelpaa, on "palaset kohdallaan kuin palapelissä".</span>
+                </p>
             </div>
         </section>
 
         <article class="prose prose-invert prose-sky max-w-none">
-            <h2 class="text-2xl font-bold text-white mb-6">The Challenge of Production Migration</h2>
+            <h2 class="text-2xl font-bold text-white mb-6">
+                <span data-lang="en">The Challenge of Production Migration</span>
+                <span data-lang="fi">Tuotantomigraation suuri savotta</span>
+            </h2>
             <p class="text-slate-300 leading-relaxed">
-                In a globally distributed NoSQL database like Cosmos DB, you often face a "trilemma": you have <strong>massive data volume</strong>, <strong>high request load</strong>, and <strong>limited write throughput (RU/s)</strong>. Applying a "big bang" update is rarely feasible because:
+                <span data-lang="en">In a globally distributed NoSQL database like Cosmos DB, you often face a "trilemma": you have <strong>massive data volume</strong>, <strong>high request load</strong>, and <strong>limited write throughput (RU/s)</strong>. Applying a "big bang" update is rarely feasible because:</span>
+                <span data-lang="fi">Kun dataa on kuin meren mutaa ja käyttäjiä riittää, ei voi vain "vetää piuhaa seinästä". "Suo siellä, vetelä täällä" – jos teet liian nopeasti, paukkuvat resurssit; jos et tee ollenkaan, data mätnee.</span>
             </p>
             <ul class="list-disc pl-6 space-y-3 text-slate-300">
-                <li>Locking or updating millions of records simultaneously would spike RU consumption and throttle active users.</li>
-                <li>Limited database access often prevents direct DB-level scripts in restrictive enterprise environments.</li>
-                <li>Application code expects a specific structure; breaking that expectation results in immediate downtime.</li>
+                <li>
+                    <span data-lang="en">Locking or updating millions of records simultaneously would spike RU consumption and throttle active users.</span>
+                    <span data-lang="fi">Miljoonien rivien päivittäminen kerralla on kuin yrittäisi "ahnehtia koko kakkua" – RU-kiintiöt paukkuvat ja käyttäjät jäävät rannalle ruikuttamaan.</span>
+                </li>
+                <li>
+                    <span data-lang="en">Limited database access often prevents direct DB-level scripts in restrictive enterprise environments.</span>
+                    <span data-lang="fi">Ympäristöt ovat usein niin tiukkoja, ettei sinne pääse noin vain "huseeraamaan" omilla skripteillään.</span>
+                </li>
+                <li>
+                    <span data-lang="en">Application code expects a specific structure; breaking that expectation results in immediate downtime.</span>
+                    <span data-lang="fi">Koodi odottaa tiettyä muotoa. Jos menet sen rikkomaan, niin "se on menoa se" ja palvelu kaatuu kuin korttitalo.</span>
+                </li>
             </ul>
 
-            <h2 class="text-2xl font-bold text-white mt-12 mb-6">Best Practices & Strategies</h2>
+            <h2 class="text-2xl font-bold text-white mt-12 mb-6">
+                <span data-lang="en">Best Practices & Strategies</span>
+                <span data-lang="fi">Parhaat opit ja konstit</span>
+            </h2>
             
             <div class="space-y-8">
                 <div class="flex gap-4">
                     <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">1</div>
                     <div>
-                        <h4 class="text-lg font-semibold text-white">Schema-on-Read (Lazy Migration)</h4>
-                        <p class="text-slate-400">Update your Data Access Layer (DAL) to be polymorphic. When a document is read, the application checks for the existence of <code>firstname</code>. If missing, it parses the <code>name</code> field on-the-fly. This ensures the app stays functional regardless of the underlying data state.</p>
+                        <h4 class="text-lg font-semibold text-white">
+                            <span data-lang="en">Schema-on-Read (Lazy Migration)</span>
+                            <span data-lang="fi">Laiska muunnos lennosta (Schema-on-Read)</span>
+                        </h4>
+                        <p class="text-slate-400">
+                            <span data-lang="en">Update your Data Access Layer (DAL) to be polymorphic. When a document is read, the application checks for the existence of <code>firstname</code>. If missing, it parses the <code>name</code> field on-the-fly.</span>
+                            <span data-lang="fi">Opetetaan koodi lukemaan kumpaakin muotoa. Jos etunimeä ei löydy, koodi ei hätkähdä, vaan "leipoo" sen vanhasta nimestä. Näin sovellus pysyy pystyssä, "satoi tai paistoi".</span>
+                        </p>
                     </div>
                 </div>
 
                 <div class="flex gap-4">
                     <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">2</div>
                     <div>
-                        <h4 class="text-lg font-semibold text-white">Background Migration via Change Feed</h4>
-                        <p class="text-slate-400">Leverage the <strong>Cosmos DB Change Feed</strong>. A microservice or Azure Function listens to all changes. As documents are touched by users (or via a "touch" script), the Change Feed triggers a logic block that converts the document to v2 and writes it back. This spreads the RU cost over time.</p>
+                        <h4 class="text-lg font-semibold text-white">
+                            <span data-lang="en">Background Migration via Change Feed</span>
+                            <span data-lang="fi">Taustatyöt Change Feedin avulla</span>
+                        </h4>
+                        <p class="text-slate-400">
+                            <span data-lang="en">Leverage the <strong>Cosmos DB Change Feed</strong>. A microservice or Azure Function listens to all changes. As documents are touched by users, the Change Feed triggers a logic block that converts the document to v2 and writes it back.</span>
+                            <span data-lang="fi">Käytetään "robottia" taustalla. Kun joku koskee tietoon, robotti päivittää sen hiljaa uuteen uskoon. Se on "hiljaa hyvää tulee" -taktiikka, joka ei häiritse muita.</span>
+                        </p>
                     </div>
                 </div>
 
                 <div class="flex gap-4">
                     <div class="flex-none w-10 h-10 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center font-bold border border-sky-500/50">3</div>
                     <div>
-                        <h4 class="text-lg font-semibold text-white">The "Dual Write" Window</h4>
-                        <p class="text-slate-400">During the transition phase, the application writes <em>both</em> formats (or the new format with a version flag). Once the background migration tool completes its pass over the entire collection, the legacy code paths can be safely decommissioned.</p>
+                        <h4 class="text-lg font-semibold text-white">
+                            <span data-lang="en">The "Dual Write" Window</span>
+                            <span data-lang="fi">Kahden version loukku (Dual Write)</span>
+                        </h4>
+                        <p class="text-slate-400">
+                            <span data-lang="en">During the transition phase, the application writes <em>both</em> formats. Once the background migration tool completes its pass over the entire collection, the legacy code paths can be safely decommissioned.</span>
+                            <span data-lang="fi">Kirjoitetaan vähän aikaa kumpaankin muotoon. Kun koko konkkaronkka on päivitetty, voidaan vanha koodi "heittää romukoppaan" ja keskittyä uuteen.</span>
+                        </p>
                     </div>
                 </div>
             </div>
         </article>
 
         <footer class="mt-20 pt-8 border-t border-slate-800 flex justify-between items-center text-slate-500 text-sm">
-            <p>Architectural visualization for Azure Cosmos DB Migration Scenarios.</p>
-            <a href="nontechnical.html" class="text-sky-400 hover:underline">Switch to Simple Guide &rarr;</a>
+            <p>
+                <span data-lang="en">Architectural visualization for Azure Cosmos DB Migration Scenarios.</span>
+                <span data-lang="fi">Arkkitehtuurin hahmotelmia Azure Cosmos DB -maailmasta.</span>
+            </p>
+            <a href="nontechnical.html" class="text-sky-400 hover:underline">
+                <span data-lang="en">Switch to Simple Guide &rarr;</span>
+                <span data-lang="fi">Siirry selkokieliseen oppaaseen &rarr;</span>
+            </a>
         </footer>
     </main>
+
+    <script>
+        function setLanguage(lang) {
+            document.getElementById('body-tag').className = 'font-sans antialiased lang-' + lang;
+            localStorage.setItem('preferred-lang', lang);
+        }
+        // Restore preference
+        const savedLang = localStorage.getItem('preferred-lang') || 'en';
+        setLanguage(savedLang);
+    </script>
 
     <script type="module">
         import * as THREE from 'three';
