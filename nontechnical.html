@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Data Updates - Simple Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <style>
+        body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
+        canvas { display: block; }
+        #canvas-container { position: relative; height: 60vh; width: 100%; border-bottom: 1px solid #1e293b; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- 3D Visualization Section -->
+    <div id="canvas-container">
+        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-6 rounded-lg border border-slate-700 backdrop-blur-sm max-w-sm">
+            <h1 class="text-xl font-bold text-sky-400">Making Data Smarter</h1>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Watch how we turn <span class="text-orange-400 font-semibold">Messy Tags</span> into <span class="text-emerald-400 font-semibold">Organized Folders</span> without stopping the work.</p>
+            <div class="mt-4 flex gap-4 text-xs font-medium">
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-full"></div> Old Way</span>
+                <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> New & Better</span>
+            </div>
+        </div>
+        <div id="three-canvas"></div>
+    </div>
+
+    <!-- Content Section -->
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        
+        <header class="mb-16 text-center">
+            <h2 class="text-4xl font-extrabold text-white mb-4">The "Address Book" Problem</h2>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto italic">How do you reorganize a billion-page book while people are still trying to read it?</p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-12 mb-20">
+            <div class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-orange-500/50 transition-colors">
+                <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mb-6">
+                    <span class="text-2xl">📦</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">The Old Way: "Full Name"</h3>
+                <p class="text-slate-400 leading-relaxed">Imagine a drawer full of files where names are written like <strong>"John Jacob Smith"</strong>. If you want to find everyone with the last name <strong>"Smith"</strong>, you have to read every single folder from start to finish. It's slow and frustrating.</p>
+            </div>
+            <div class="bg-slate-800/30 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500/50 transition-colors">
+                <div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center mb-6">
+                    <span class="text-2xl">🗂️</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-4">The New Way: "First & Last"</h3>
+                <p class="text-slate-400 leading-relaxed">Now imagine splitting that label into two boxes: <strong>First Name</strong> and <strong>Last Name</strong>. Finding all the "Smiths" is now instant. The data is smarter, faster, and much more useful for the business.</p>
+            </div>
+        </section>
+
+        <article class="space-y-16">
+            <div>
+                <h3 class="text-2xl font-bold text-sky-400 mb-6 flex items-center gap-3">
+                    <span class="bg-sky-500/10 p-2 rounded-lg">🚧</span>
+                    Why can't we just fix it all at once?
+                </h3>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    If we have millions of users, "fixing it all at once" is like trying to change the tires on a car while it's driving at 100 mph. We can't turn off the system, and we can't afford to slow it down for our customers.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6">
+                    <h4 class="text-white font-bold mb-3">1. The "Translator"</h4>
+                    <p class="text-sm text-slate-400">We teach our apps to be bilingual. If they see an old "monolithic" name, they automatically translate it into the new format in their head so the user never sees a mistake.</p>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-white font-bold mb-3">2. The "Background Workers"</h4>
+                    <p class="text-sm text-slate-400">While everyone is busy using the app, we have "robots" working behind the scenes. Every time a record is touched, the robot quietly updates the label to the new version.</p>
+                </div>
+                <div class="p-6">
+                    <h4 class="text-white font-bold mb-3">3. No Downtime</h4>
+                    <p class="text-sm text-slate-400">By doing this slowly and carefully, we improve the entire system without ever hitting a "maintenance" screen or causing a glitch for our users.</p>
+                </div>
+            </div>
+        </article>
+
+        <footer class="mt-24 pt-8 border-t border-slate-800 flex justify-between items-center text-slate-500 text-sm">
+            <p>Data Strategy for Everyone</p>
+            <a href="index.html" class="text-sky-400 hover:underline">Switch to Technical Version &rarr;</a>
+        </footer>
+    </main>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0f172a);
+        const container = document.getElementById('three-canvas');
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || (window.innerHeight * 0.6);
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        camera.position.set(0, 5, 15);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.enableZoom = false;
+        controls.enablePan = false;
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+        const pointLight = new THREE.PointLight(0x38bdf8, 2, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+        scene.add(new THREE.GridHelper(20, 20, 0x334155, 0x1e293b));
+
+        const sphereGeo = new THREE.SphereGeometry(0.5, 32, 32);
+        const cubeGeo = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+        const legacyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 0.2 });
+        const targetMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.2 });
+
+        const records = [];
+        for (let i = 0; i < 40; i++) {
+            const mesh = new THREE.Mesh(sphereGeo, legacyMat.clone());
+            resetRecord(mesh);
+            mesh.position.x = -15 - (Math.random() * 20);
+            scene.add(mesh);
+            records.push({ mesh, state: 'legacy', speed: 0.05 + Math.random() * 0.1 });
+        }
+
+        function resetRecord(mesh) {
+            mesh.position.set(-15, 0.5, (Math.random() - 0.5) * 10);
+            mesh.geometry = sphereGeo;
+            mesh.material.color.set(0xf97316);
+            mesh.material.emissive.set(0xf97316);
+        }
+
+        const gate = new THREE.Mesh(new THREE.BoxGeometry(0.2, 4, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, wireframe: true }));
+        gate.position.set(0, 2, 0);
+        scene.add(gate);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            records.forEach(r => {
+                r.mesh.position.x += r.speed;
+                r.mesh.rotation.y += 0.02;
+                if (r.mesh.position.x > -1 && r.mesh.position.x < 1 && r.state === 'legacy') {
+                    r.state = 'transforming';
+                    r.mesh.material.color.set(0x38bdf8);
+                }
+                if (r.mesh.position.x > 0 && r.state === 'transforming') {
+                    r.state = 'migrated';
+                    r.mesh.geometry = cubeGeo;
+                    r.mesh.material.color.set(0x10b981);
+                    r.mesh.material.emissive.set(0x10b981);
+                }
+                if (r.mesh.position.x > 15) { r.state = 'legacy'; resetRecord(r.mesh); }
+            });
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+        animate();
+    </script>
+</body>
+</html>
