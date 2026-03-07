@@ -181,47 +181,62 @@
             </div>
             
             <div class="flex-grow flex flex-col items-center justify-center relative">
-                <!-- The "Toy Box" -->
-                <div class="relative w-full max-w-3xl h-56 skeuo-inset flex items-center justify-center gap-12 border-x-8 border-slate-800 overflow-hidden">
-                    <!-- Old Slot -->
-                    <div id="css-old-slot" class="w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-xs font-black text-slate-700 transition-all duration-500">
-                        <span data-lang="en">NAME BOX</span><span data-lang="fi">NIMILAATIKKO</span>
-                    </div>
-                    <!-- New Slots -->
-                    <div id="css-new-slots" class="hidden gap-8 transition-all duration-500">
-                        <div class="w-28 h-28 border-4 border-dashed border-emerald-900/50 rounded-lg flex items-center justify-center text-xs font-black text-emerald-900/50">PART A</div>
-                        <div class="w-28 h-28 border-4 border-dashed border-emerald-900/50 rounded-lg flex items-center justify-center text-xs font-black text-emerald-900/50">PART B</div>
-                    </div>
+                <!-- The "Toy Box" Super Responsive -->
+                <div class="relative w-full h-56 md:h-72 skeuo-inset flex items-center justify-center border-x-4 md:border-x-8 border-slate-800 overflow-hidden">
+                    
+                    <!-- Fixed 800x300 Canvas that scales using Tailwind classes to fit mobile/desktop -->
+                    <div class="absolute w-[800px] h-[300px] origin-center scale-[0.4] sm:scale-50 md:scale-[0.65] lg:scale-[0.85] xl:scale-100 flex justify-between items-center px-12 top-1/2 left-1/2 -mt-[150px] -ml-[400px]">
+                        
+                        <!-- Left Logical Area (Old Schema) -->
+                        <div class="relative w-[300px] h-[200px] flex items-center justify-center">
+                             <!-- Old Slot (Background) -->
+                            <div id="css-old-slot" class="absolute w-56 h-32 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-lg font-black text-slate-700 transition-opacity duration-500 z-0 opacity-100">
+                                <span data-lang="en" class="text-center">NAME<br>BOX</span><span data-lang="fi" class="text-center">NIMI<br>LAATIKKO</span>
+                            </div>
 
-                    <!-- The Toy -->
-                    <div id="css-data-container" class="absolute right-0 translate-x-[400px] transition-all duration-700 ease-in-out">
-                        <!-- Big Toy -->
-                        <div id="css-block-old" class="w-48 h-24 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800 text-lg">
-                            <span data-lang="en">OLD DATA</span><span data-lang="fi">VANHA TIETO</span>
+                            <!-- Old Block (Foreground) -->
+                            <div id="css-block-old" class="absolute w-56 h-32 bg-orange-600 rounded-lg shadow-2xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-[6px] border-orange-800 text-3xl z-10 transition-all duration-500 origin-center opacity-100 transform scale-100">
+                                <span data-lang="en">OLD DATA</span><span data-lang="fi">VANHA TIETO</span>
+                            </div>
                         </div>
-                        <!-- Split Toy -->
-                        <div id="css-blocks-new" class="hidden gap-4">
-                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2 uppercase">Part A</div>
-                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2 uppercase">Part B</div>
+
+                        <!-- Right Logical Area (New Schema) -->
+                        <div class="relative w-[400px] h-[200px] flex items-center justify-center">
+                            <!-- New Slots (Background) -->
+                            <div id="css-new-slots" class="absolute flex gap-8 transition-opacity duration-500 z-0 opacity-0">
+                                <div class="w-32 h-36 border-4 border-dashed border-emerald-900/50 rounded-lg flex items-center justify-center text-lg font-black text-emerald-900/50 uppercase">Part A</div>
+                                <div class="w-32 h-36 border-4 border-dashed border-emerald-900/50 rounded-lg flex items-center justify-center text-lg font-black text-emerald-900/50 uppercase">Part B</div>
+                            </div>
+
+                             <!-- Split Blocks (Foreground) -->
+                             <!-- To animate accurately across the canvas, we start them offset by negative X -->
+                             <div id="css-blocks-new" class="absolute flex gap-8 transition-all duration-500 z-10 opacity-0 transform scale-50 -translate-x-[200px]">
+                                <div class="w-32 h-36 bg-emerald-500 rounded-lg shadow-2xl flex items-center justify-center font-black text-white text-xl border-b-[6px] border-emerald-800 px-2 uppercase text-center leading-tight">Part<br>A</div>
+                                <div class="w-32 h-36 bg-emerald-500 rounded-lg shadow-2xl flex items-center justify-center font-black text-white text-xl border-b-[6px] border-emerald-800 px-2 uppercase text-center leading-tight">Part<br>B</div>
+                            </div>
                         </div>
+
                     </div>
                 </div>
 
-                <div class="mt-12 text-center h-12 w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center">
-                    <p id="css-status" class="text-sky-400 font-black uppercase tracking-widest text-lg italic">Ready</p>
+                <div class="mt-8 md:mt-12 text-center h-12 w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center z-20 shadow-lg">
+                    <p id="css-status" class="text-sky-400 font-black uppercase tracking-widest text-xs md:text-lg italic px-4">Ready</p>
                 </div>
             </div>
 
             <!-- Controls -->
             <div class="mt-auto border-t border-slate-700 pt-6 flex justify-between items-center">
-                <div class="flex gap-4">
-                    <button onclick="setCssStep(0)" id="cbtn0" class="skeuo-button w-12 h-12 text-white font-black rounded-full border-2 border-sky-500">1</button>
-                    <button onclick="setCssStep(1)" id="cbtn1" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">2</button>
-                    <button onclick="setCssStep(2)" id="cbtn2" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">3</button>
-                    <button onclick="setCssStep(3)" id="cbtn3" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">4</button>
-                    <button onclick="setCssStep(4)" id="cbtn4" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">5</button>
+                <div class="flex gap-4 w-full justify-between max-w-sm mx-auto">
+                    <button onclick="prevStep()" id="btn-prev" class="skeuo-button px-6 h-12 text-white font-black rounded-full border-2 border-slate-600 bg-slate-800 flex-1 hover:bg-slate-700 transition-colors uppercase disabled:opacity-50 disabled:cursor-not-allowed">
+                        &larr; <span data-lang="en">Prev</span><span data-lang="fi">Edellinen</span>
+                    </button>
+                    <div class="w-16 h-12 flex items-center justify-center text-slate-400 font-black text-lg">
+                        <span id="step-indicator">1</span> / 5
+                    </div>
+                    <button onclick="nextStep()" id="btn-next" class="skeuo-button px-6 h-12 text-white font-black rounded-full border-2 border-sky-500 bg-sky-900/30 flex-1 hover:bg-sky-800/50 transition-colors uppercase disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span data-lang="en">Next</span><span data-lang="fi">Seuraava</span> &rarr;
+                    </button>
                 </div>
-
             </div>
         </div>
     </div>
@@ -249,9 +264,11 @@
 
 
 
+        let currentStep = 0;
+        const totalSteps = 5;
+
         // Simple Animation Logic
         const statusEl = document.getElementById('css-status');
-        const container = document.getElementById('css-data-container');
         const oldBlock = document.getElementById('css-block-old');
         const newBlocks = document.getElementById('css-blocks-new');
         const oldSlot = document.getElementById('css-old-slot');
@@ -259,47 +276,73 @@
 
         const states = [
             { text_en: "1. The Old Way works fine...", text_fi: "1. Vanha tapa toimii vielä...", action: () => {
-                oldSlot.classList.remove('hidden'); newSlots.classList.add('hidden');
-                oldBlock.classList.remove('hidden'); newBlocks.classList.add('hidden');
-                container.style.transform = 'translateX(400px)';
+                oldSlot.style.opacity = '1'; newSlots.style.opacity = '0';
+                oldBlock.style.transform = 'translate(0px, 0px) scale(1)'; oldBlock.style.opacity = '1';
+                newBlocks.style.transform = 'translate(-354px, 0px) scale(0.5)'; newBlocks.style.opacity = '0';
+                oldBlock.classList.remove('animate-shake');
             }},
             { text_en: "2. But then, we change the rules!", text_fi: "2. Mutta sitten säännöt muuttuvat!", action: () => {
-                container.style.transform = 'translateX(200px)';
-                oldSlot.classList.add('hidden'); newSlots.classList.remove('hidden');
-                newSlots.classList.add('flex');
+                oldSlot.style.opacity = '0'; newSlots.style.opacity = '1';
+                oldBlock.style.transform = 'translate(354px, 0px) scale(1)'; oldBlock.style.opacity = '1';
+                newBlocks.style.transform = 'translate(-354px, 0px) scale(0.5)'; newBlocks.style.opacity = '0';
+                oldBlock.classList.remove('animate-shake');
             }},
             { text_en: "3. Oh no! It doesn't fit anymore!", text_fi: "3. Voi ei! Se ei enää sovi!", action: () => {
-                container.style.transform = 'translateX(80px)';
-                setTimeout(() => container.classList.add('animate-shake'), 300);
+                oldBlock.style.transform = 'translate(310px, 0px) scale(1)';
+                setTimeout(() => oldBlock.classList.add('animate-shake'), 400);
             }},
             { text_en: "4. Let's fix it by splitting it up...", text_fi: "4. Korjataan se jakamalla osiin...", action: () => {
-                container.classList.remove('animate-shake');
-                container.style.transform = 'translateX(150px)';
-                setTimeout(() => {
-                    oldBlock.classList.add('hidden'); newBlocks.classList.remove('hidden');
-                    newBlocks.classList.add('flex');
-                }, 300);
+                oldBlock.classList.remove('animate-shake');
+                oldBlock.style.transform = 'translate(354px, 0px) scale(0.5)'; oldBlock.style.opacity = '0';
+                newBlocks.style.transform = 'translate(0px, 0px) scale(0.8)'; newBlocks.style.opacity = '1';
             }},
             { text_en: "5. Perfect! Everything fits again.", text_fi: "5. Mahtavaa! Kaikki sopii taas.", action: () => {
-                container.style.transform = 'translateX(-400px)';
+                newBlocks.style.transform = 'translate(0px, 0px) scale(1)';
             }}
         ];
 
-        function setCssStep(stepIndex) {
-            container.classList.remove('animate-shake');
-            for(let i=0; i<5; i++) {
-                const btn = document.getElementById('cbtn'+i);
-                if(i === stepIndex) {
-                    btn.classList.add('text-white', 'border-2', 'border-sky-500');
-                    btn.classList.remove('text-slate-400', 'border', 'border-slate-700');
-                } else {
-                    btn.classList.remove('text-white', 'border-2', 'border-sky-500');
-                    btn.classList.add('text-slate-400', 'border', 'border-slate-700');
-                }
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                setCssStep(currentStep + 1);
             }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                setCssStep(currentStep - 1);
+            }
+        }
+
+        function setCssStep(stepIndex) {
+            currentStep = stepIndex;
+            document.getElementById('step-indicator').innerText = currentStep + 1;
+            
+            document.getElementById('btn-prev').disabled = currentStep === 0;
+            document.getElementById('btn-next').disabled = currentStep === totalSteps - 1;
+
             const s = states[stepIndex];
             const lang = localStorage.getItem('preferred-lang') || 'en';
             statusEl.innerText = s[`text_${lang}`];
+            
+            // Re-apply language specific hiding explicitly since we changed innerHTML dynamically previously. 
+            // Tailwind classes handles it, but since innerText overwrites, we need to respect the spans.
+            statusEl.innerHTML = `<span data-lang="en" class="${lang==='en'?'':'hidden'}">${s.text_en}</span><span data-lang="fi" class="${lang==='fi'?'':'hidden'}">${s.text_fi}</span>`;
+
+            s.action();
+        }
+
+        function setCssStep(stepIndex) {
+            currentStep = stepIndex;
+            document.getElementById('step-indicator').innerText = currentStep + 1;
+            
+            document.getElementById('btn-prev').disabled = currentStep === 0;
+            document.getElementById('btn-next').disabled = currentStep === totalSteps - 1;
+
+            const s = states[stepIndex];
+            const lang = localStorage.getItem('preferred-lang') || 'en';
+            
+            statusEl.innerHTML = `<span data-lang="en" class="${lang==='en'?'':'hidden'}">${s.text_en}</span><span data-lang="fi" class="${lang==='fi'?'':'hidden'}">${s.text_fi}</span>`;
+
             s.action();
         }
     </script>
