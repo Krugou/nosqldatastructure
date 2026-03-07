@@ -1,39 +1,40 @@
 # Project Prompt: Cosmos DB Schema Migration Visualizer
 
-## Core Objective
-Create a dual-layered web application that visually and textually demonstrates a NoSQL schema migration (Azure Cosmos DB) from a monolithic `name` field to structured `firstname` and `surname` fields. The project must bridge the gap between technical depth and "Regular Joe" accessibility.
+## 🎯 Core Objective
+A dual-layered web application demonstrating NoSQL schema migration (monolithic `name` to structured `firstname`/`surname`) in Azure Cosmos DB. The system bridges the gap between high-level architectural strategy and tactile, accessible visualization.
 
-## Tech Stack
-- **Styling**: Tailwind CSS (CDN) + Custom Skeuomorphic CSS.
-- **3D Rendering**: Three.js (CDN).
-- **Architecture**: Single-file layouts for `index.html` (Technical) and `nontechnical.html` (Simplified).
+## 🏗️ Technical Architecture
+- **Single-File Strategy**: `index.html` (Technical) and `nontechnical.html` (Simplified) are self-contained with Tailwind CSS and Three.js via CDN.
+- **State Management**: Persistence of language and theme preferences via `localStorage`.
+- **Navigation**: Skeuomorphic header with integrated language toggle and page-switch buttons.
 
-## Design Philosophy: Skeuomorphism
-- **Tactile UI**: Use "raised" panels (`skeuo-panel`) and "inset" containers (`skeuo-inset`) to create physical depth.
-- **Visual Palette**: High-contrast Dark Mode with a deep radial background gradient.
-- **Interactive Elements**: Buttons must look like physical switches with internal highlights and drop shadows that react to clicks.
+## 🎨 Visual Identity: Advanced Skeuomorphism
+- **Tactile UI**: 
+    - `skeuo-panel`: Raised surfaces with soft outer shadows and sharp inner highlights.
+    - `skeuo-inset`: Carved-in containers for code blocks and simulations.
+    - `skeuo-button`: Physical switch-style buttons that translate vertically on click.
+- **Environment**: High-contrast Dark Mode using a deep radial gradient (`#1e293b` to `#0f172a`).
 
-## Visualization Strategy
-### 1. Primary Visualization (CSS/Tailwind)
-- **Status**: Always visible in the main flow.
-- **Mechanism**: High-contrast CSS animations showing a "Live Logic Stream".
-- **Analogy**: A "Shape Sorter" where an orange `NAME` block tries to enter narrow `FIRST/LAST` slots, fails (shakes), and then splits into two emerald blocks to succeed.
-- **Accessibility**: Clear, bright colors ensuring the logic is understandable even without 3D depth.
+## 📽️ Visualization System
+### 1. Primary: "Live Logic Stream" (CSS/Tailwind)
+- **Status**: Always visible, non-blocking.
+- **Mechanism**: A 5-stage looping animation (Legacy -> Update -> Error/Shake -> Migration -> Success).
+- **Subject**: Bright orange `NAME` blocks failing against narrow `FIRST/LAST` slots before splitting into emerald green successes.
 
-### 2. Advanced 3D Simulation (Three.js Modal)
-- **Trigger**: A prominent "📽️ 3D Simulation" button in the navigation.
-- **Environment**: A grounded "desk" surface with high-intensity lighting (enhanced `AmbientLight` and `Rim Lighting`) to avoid a "too dark" look.
-- **Interactive**: Users can rotate the scene to inspect the "Shape Sorter" toy. Zoom/Pan disabled to preserve page scrolling.
+### 2. Immersive: "3D Simulation Modal" (Three.js)
+- **Trigger**: "📽️ 3D Simulation" button.
+- **Lighting**: Enhanced intensity (`AmbientLight` 1.2, `Rim Lighting` 3.0) to ensure a bright, polished look.
+- **Physics**: Data blocks tumbling and rotating over a grounded "slate desk" surface with soft ray-traced shadows.
+- **Constraints**: OrbitControls active with **Zoom/Pan disabled** to protect page scrolling.
 
-## Textual Requirements & Context
-- **Scale**: Refer to **thousands** of users and **thousand-page** books (avoid "millions/billions" to keep it relatable).
-- **Technical Content**: 
-    - JSON comparison (v1 vs v2).
-    - The "Migration Trilemma" (Volume vs Load vs Throughput).
-    - Patterns: Schema-on-Read, Change Feed Migration, Dual-Write.
-- **Non-Technical Content**: Relatable analogies like address books and "changing tires on a moving car" (*vaihtaisi renkaita liikkuvasta autosta*).
+## 📝 Textual Context & Local Flair
+- **Scale Context**: Standardized on **thousands** of users/pages (removing "millions" for relatability).
+- **Bilingual Core**: Single-button toggle ("Suomeksi" / "In English").
+- **Finnish "User Delight"**: Professional technical Finnish enriched with classic idioms:
+    - *"Vaihtaisi renkaita liikkuvasta autosta"* (Changing tires on a moving car).
+    - *"Työtä kuin neulan etsimisessä heinäsuovasta"* (Needle in a haystack).
+    - *"Suo siellä, vetelä täällä"* (Rock and a hard place).
 
-## User Experience & Flair
-- **Bilingual Support**: Toggle between English and Finnish using a single button ("Suomeksi" / "In English").
-- **Finnish Flair**: Use "User Delight" by incorporating old idioms (e.g., *"Suo siellä, vetelä täällä"*, *"Hiljaa hyvää tulee"*, *"Työtä kuin neulan etsimisessä heinäsuovasta"*).
-- **Persistence**: Save language and visualization preferences in `localStorage`.
+## 🍌 Asset Generation (Nano Banana / Antigravity Physics)
+- **Style**: Objects falling, tumbling, and piling up against a minimalist tech background.
+- **Texture**: Heavy emphasis on matte plastic, brushed metal, and translucent glass.
