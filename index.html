@@ -136,6 +136,8 @@
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
+        controls.enableZoom = false;
+        controls.enablePan = false;
 
         // Lights
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
