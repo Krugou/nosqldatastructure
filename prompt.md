@@ -1,41 +1,39 @@
 # Project Prompt: Cosmos DB Schema Migration Visualizer
 
 ## Core Objective
-Create a single-file web application that visually and textually demonstrates the process of a NoSQL schema migration (specifically in Azure Cosmos DB) from a monolithic `name` field to structured `firstname` and `surname` fields.
+Create a dual-layered web application that visually and textually demonstrates a NoSQL schema migration (Azure Cosmos DB) from a monolithic `name` field to structured `firstname` and `surname` fields. The project must bridge the gap between technical depth and "Regular Joe" accessibility.
 
 ## Tech Stack
-- **Styling**: Tailwind CSS (via CDN) with custom skeuomorphic CSS.
-- **3D Rendering**: Three.js (via CDN).
-- **Architecture**: Single `index.html` (Technical) and `nontechnical.html` (Simplified).
+- **Styling**: Tailwind CSS (CDN) + Custom Skeuomorphic CSS.
+- **3D Rendering**: Three.js (CDN).
+- **Architecture**: Single-file layouts for `index.html` (Technical) and `nontechnical.html` (Simplified).
 
 ## Design Philosophy: Skeuomorphism
 - **Tactile UI**: Use "raised" panels (`skeuo-panel`) and "inset" containers (`skeuo-inset`) to create physical depth.
-- **Visual Depth**: Employ multiple layers of shadows (inner and outer), subtle gradients, and highlights to mimic real-world materials.
-- **Interactive Elements**: Buttons should look like physical switches that react (translate/shadow change) when clicked.
+- **Visual Palette**: High-contrast Dark Mode with a deep radial background gradient.
+- **Interactive Elements**: Buttons must look like physical switches with internal highlights and drop shadows that react to clicks.
 
-## Visual Requirements (Three.js Physical Simulation)
-- **Environment**: A grounded "desk" surface (`metalness: 0.5`) that receives soft shadows.
-- **Lighting**: Use a `SpotLight` for dramatic physical shadows and a `PointLight` for blue "tech" fill.
-- **Analogy**: A physical "Shape Sorter" toy.
-- **Phase 1 (Legacy Success)**: A large orange block labeled "NAME" slides perfectly into a matching wide slot in a metallic wall.
-- **Phase 2 (The Mismatch)**: The wide slot is replaced by two narrow slots ("FIRST" and "LAST"). The large orange block tries to enter but hits the wall and shakes, indicating a "broken" schema.
-- **Phase 3 (Migration/Success)**: The orange block splits into two smaller green blocks that glide smoothly into the new narrow slots.
-- **Interactivity**: OrbitControls enabled but with **Zoom and Pan disabled** to preserve page scrolling.
+## Visualization Strategy
+### 1. Primary Visualization (CSS/Tailwind)
+- **Status**: Always visible in the main flow.
+- **Mechanism**: High-contrast CSS animations showing a "Live Logic Stream".
+- **Analogy**: A "Shape Sorter" where an orange `NAME` block tries to enter narrow `FIRST/LAST` slots, fails (shakes), and then splits into two emerald blocks to succeed.
+- **Accessibility**: Clear, bright colors ensuring the logic is understandable even without 3D depth.
 
-## Textual Requirements
+### 2. Advanced 3D Simulation (Three.js Modal)
+- **Trigger**: A prominent "📽️ 3D Simulation" button in the navigation.
+- **Environment**: A grounded "desk" surface with high-intensity lighting (enhanced `AmbientLight` and `Rim Lighting`) to avoid a "too dark" look.
+- **Interactive**: Users can rotate the scene to inspect the "Shape Sorter" toy. Zoom/Pan disabled to preserve page scrolling.
+
+## Textual Requirements & Context
+- **Scale**: Refer to **thousands** of users and **thousand-page** books (avoid "millions/billions" to keep it relatable).
 - **Technical Content**: 
-    - JSON document structure comparison (v1 vs v2).
-    - Explanation of the "Migration Trilemma" (Data Volume, High Load, Throughput Constraints).
-    - Best practices: **Schema-on-Read** (Polymorphic DAL), **Background Migration** (Cosmos DB Change Feed), and **Dual-Write** windows.
-- **Non-Technical Content**: Relatable analogies (Address books, robots, changing tires on a moving car).
+    - JSON comparison (v1 vs v2).
+    - The "Migration Trilemma" (Volume vs Load vs Throughput).
+    - Patterns: Schema-on-Read, Change Feed Migration, Dual-Write.
+- **Non-Technical Content**: Relatable analogies like address books and "changing tires on a moving car" (*vaihtaisi renkaita liikkuvasta autosta*).
 
 ## User Experience & Flair
-- **Bilingual Support**: Toggle between English and Finnish.
-- **Single Toggle Button**: Display "Suomeksi" when in EN, and "In English" when in FI.
-- **Finnish Flair**: Use "User Delight" in the Finnish version by incorporating old idioms (e.g., *"Suo siellä, vetelä täällä"*, *"Hiljaa hyvää tulee"*, *"Työtä kuin neulan etsimisessä heinäsuovasta"*).
-- **Persistence**: Save the language preference in `localStorage`.
-
-## UI/UX Design
-- **Theme**: High-contrast Dark Mode with a radial background gradient.
-- **Layout**: 3D Canvas (65% height) followed by a readable, skeuomorphic content section.
-- **Navigation**: Tactile buttons to switch between the "Technical Guide" and "Simple Guide".
+- **Bilingual Support**: Toggle between English and Finnish using a single button ("Suomeksi" / "In English").
+- **Finnish Flair**: Use "User Delight" by incorporating old idioms (e.g., *"Suo siellä, vetelä täällä"*, *"Hiljaa hyvää tulee"*, *"Työtä kuin neulan etsimisessä heinäsuovasta"*).
+- **Persistence**: Save language and visualization preferences in `localStorage`.
