@@ -26,8 +26,10 @@
     <!-- 3D Visualization Section -->
     <div id="canvas-container">
         <div class="absolute top-4 right-4 z-20 flex gap-2">
-            <button onclick="setLanguage('en')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-l-full border-r border-slate-700 transition-all shadow-lg">EN</button>
-            <button onclick="setLanguage('fi')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-3 rounded-r-full transition-all shadow-lg">FI</button>
+            <button id="lang-toggle" onclick="toggleLanguage()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg border border-slate-700">
+                <span data-lang="en">Suomeksi</span>
+                <span data-lang="fi">In English</span>
+            </button>
             <a href="nontechnical.html" class="ml-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-2 px-4 rounded-full transition-all shadow-lg flex items-center gap-2">
                 <span data-lang="en">Simple Guide</span>
                 <span data-lang="fi">Selkokielinen opas</span>
@@ -193,6 +195,10 @@
         function setLanguage(lang) {
             document.getElementById('body-tag').className = 'font-sans antialiased lang-' + lang;
             localStorage.setItem('preferred-lang', lang);
+        }
+        function toggleLanguage() {
+            const current = localStorage.getItem('preferred-lang') || 'en';
+            setLanguage(current === 'en' ? 'fi' : 'en');
         }
         // Restore preference
         const savedLang = localStorage.getItem('preferred-lang') || 'en';
