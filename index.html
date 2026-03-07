@@ -17,14 +17,16 @@
     <meta property="og:url" content="https://krugou.github.io/nosqldatastructure/">
     <meta property="og:title" content="Azure Cosmos DB | Schema Migration Visualizer">
     <meta property="og:description" content="Visualizing NoSQL schema evolution with interactive 3D and high-contrast CSS simulations.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/Krugou/nosqldatastructure/main/screenshot.png">
+    <meta property="og:image" content="https://krugou.github.io/nosqldatastructure/schema_evolution.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://krugou.github.io/nosqldatastructure/">
     <meta property="twitter:title" content="Azure Cosmos DB | Schema Migration Visualizer">
     <meta property="twitter:description" content="Visualizing NoSQL schema evolution with interactive 3D and high-contrast CSS simulations.">
-    <meta property="twitter:image" content="https://raw.githubusercontent.com/Krugou/nosqldatastructure/main/screenshot.png">
+    <meta property="twitter:image" content="https://krugou.github.io/nosqldatastructure/schema_evolution.png">
+
+    <link rel="icon" type="image/png" href="schema_evolution.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="importmap">
@@ -122,41 +124,19 @@
     <!-- Main Content Container -->
     <main class="max-w-5xl mx-auto px-8 py-8 space-y-12">
         
-        <!-- CSS-Based Visualizer (Always Visible) -->
-        <section class="skeuo-panel p-10 overflow-hidden relative min-h-[400px] flex flex-col items-center justify-center">
-            <h3 class="absolute top-6 left-6 text-xs font-black text-slate-500 uppercase tracking-[0.3em]">
-                <span data-lang="en">Live Logic Stream</span>
-                <span data-lang="fi">Logiikkavirta</span>
-            </h3>
-
-            <!-- The "Wall" -->
-            <div class="relative w-full max-w-2xl h-48 skeuo-inset flex items-center justify-center gap-12 border-x-8 border-slate-800">
-                <!-- Old Slot -->
-                <div id="css-old-slot" class="w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-[10px] font-black text-slate-700 transition-all duration-500">
-                    NAME SLOT
-                </div>
-                <!-- New Slots (Hidden initially) -->
-                <div id="css-new-slots" class="hidden gap-4 transition-all duration-500">
-                    <div class="w-24 h-24 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-[10px] font-black text-sky-900/50">FIRST</div>
-                    <div class="w-24 h-24 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-[10px] font-black text-sky-900/50">LAST</div>
-                </div>
-
-                <!-- The Moving Data -->
-                <div id="css-data-container" class="absolute right-0 translate-x-full transition-all duration-1000 ease-in-out">
-                    <!-- Legacy Block -->
-                    <div id="css-block-old" class="w-40 h-20 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800">
-                        NAME
-                    </div>
-                    <!-- New Blocks -->
-                    <div id="css-blocks-new" class="hidden gap-2">
-                        <div class="w-18 h-20 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-xs border-b-4 border-emerald-800 px-2">FIRST</div>
-                        <div class="w-18 h-20 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-xs border-b-4 border-emerald-800 px-2">LAST</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-12 text-center">
-                <p id="css-status" class="text-sky-400 font-black uppercase tracking-widest text-sm italic">Initializing...</p>
+        <!-- Hero Call to Action -->
+        <section class="skeuo-panel p-10 relative flex flex-col items-center justify-center w-full min-h-[400px] overflow-hidden group">
+            <img src="data_tumble.png" alt="Data Tumble" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700">
+            <div class="relative z-10 text-center space-y-6">
+                <h2 class="text-4xl font-black text-white italic drop-shadow-2xl tracking-tight">
+                    <span data-lang="en">Interactive Migration Simulation</span>
+                    <span data-lang="fi">Interaktiivinen Migraatiosimulaatio</span>
+                </h2>
+                <button onclick="openCssModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase py-4 px-10 rounded-full shadow-[0_0_30px_rgba(16,185,129,0.4)] border border-emerald-400 flex items-center justify-center gap-3 text-lg transition-transform hover:scale-105 active:scale-95 mx-auto">
+                    <span>▶</span>
+                    <span data-lang="en">Start Experience</span>
+                    <span data-lang="fi">Aloita Kokemus</span>
+                </button>
             </div>
         </section>
 
@@ -218,16 +198,97 @@
         </article>
     </main>
 
-    <!-- 3D Simulation Modal -->
-    <div id="modal-overlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-8">
-        <div class="skeuo-panel w-full max-w-6xl h-[80vh] flex flex-col overflow-hidden relative">
-            <div class="p-4 border-b border-slate-700 flex justify-between items-center">
-                <h3 class="text-sky-400 font-black uppercase text-xs tracking-widest">Advanced 3D Simulation Environment</h3>
-                <button onclick="closeModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white">&times;</button>
+    <!-- CSS Simulation Modal -->
+    <div id="css-modal-overlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[60] hidden flex items-center justify-center p-8">
+        <div class="skeuo-panel w-full max-w-5xl h-[70vh] flex flex-col relative p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-sky-400 font-black uppercase text-xl tracking-widest drop-shadow-md">
+                    <span data-lang="en">Phase 1: Logic Flow</span>
+                    <span data-lang="fi">Vaihe 1: Logiikkavirta</span>
+                </h3>
+                <button onclick="closeCssModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl">&times;</button>
             </div>
-            <div id="three-canvas" class="flex-grow bg-black"></div>
-            <div class="absolute bottom-6 left-6 p-4 skeuo-panel bg-slate-900/80 pointer-events-none">
-                <p class="text-[10px] text-slate-500 font-black uppercase tracking-tighter">Physics: Enabled | Lighting: Enhanced</p>
+            
+            <div class="flex-grow flex flex-col items-center justify-center relative">
+                <!-- The "Wall" -->
+                <div class="relative w-full max-w-3xl h-56 skeuo-inset flex items-center justify-center gap-12 border-x-8 border-slate-800 overflow-hidden">
+                    <!-- Old Slot -->
+                    <div id="css-old-slot" class="w-48 h-24 border-4 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-xs font-black text-slate-700 transition-all duration-500">
+                        NAME SLOT
+                    </div>
+                    <!-- New Slots -->
+                    <div id="css-new-slots" class="hidden gap-8 transition-all duration-500">
+                        <div class="w-28 h-28 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-xs font-black text-sky-900/50">FIRST</div>
+                        <div class="w-28 h-28 border-4 border-dashed border-sky-900/50 rounded-lg flex items-center justify-center text-xs font-black text-sky-900/50">LAST</div>
+                    </div>
+
+                    <!-- The Moving Data -->
+                    <div id="css-data-container" class="absolute right-0 translate-x-[400px] transition-all duration-700 ease-in-out">
+                        <!-- Legacy Block -->
+                        <div id="css-block-old" class="w-48 h-24 bg-orange-600 rounded-lg shadow-xl flex items-center justify-center font-black text-white italic tracking-tighter border-b-4 border-orange-800 text-lg">
+                            NAME
+                        </div>
+                        <!-- New Blocks -->
+                        <div id="css-blocks-new" class="hidden gap-4">
+                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2">FIRST</div>
+                            <div class="w-24 h-28 bg-emerald-500 rounded-lg shadow-xl flex items-center justify-center font-black text-white text-sm border-b-4 border-emerald-800 px-2">LAST</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center h-12 w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center">
+                    <p id="css-status" class="text-sky-400 font-black uppercase tracking-widest text-lg italic">Ready</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-auto border-t border-slate-700 pt-6 flex justify-between items-center">
+                <div class="flex gap-4">
+                    <button onclick="setCssStep(0)" id="cbtn0" class="skeuo-button w-12 h-12 text-white font-black rounded-full border-2 border-sky-500">1</button>
+                    <button onclick="setCssStep(1)" id="cbtn1" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">2</button>
+                    <button onclick="setCssStep(2)" id="cbtn2" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">3</button>
+                    <button onclick="setCssStep(3)" id="cbtn3" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">4</button>
+                    <button onclick="setCssStep(4)" id="cbtn4" class="skeuo-button w-12 h-12 text-slate-400 font-black rounded-full border border-slate-700">5</button>
+                </div>
+                <button onclick="transitionToThree()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-4 px-8 rounded-lg shadow-lg flex items-center gap-3 active:scale-95 transition-all">
+                    <span data-lang="en">Next: 3D Physics 3️⃣</span>
+                    <span data-lang="fi">Seuraava: 3D Fysiikka 3️⃣</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Simulation Modal -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[70] hidden flex items-center justify-center p-8">
+        <div class="skeuo-panel w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden relative border-2 border-slate-700">
+            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/80">
+                <h3 class="text-emerald-400 font-black uppercase text-sm tracking-[0.2em] flex items-center gap-3">
+                    <span class="text-xl">🛠️</span>
+                    <span data-lang="en">Phase 2: Advanced 3D Simulation Environment</span>
+                    <span data-lang="fi">Vaihe 2: Kehittynyt 3D-ympäristö</span>
+                </h3>
+                <div class="flex gap-4">
+                    <button onclick="backToCss()" class="skeuo-button px-4 py-2 rounded-lg flex items-center justify-center text-slate-300 font-bold text-xs">
+                        &larr; <span data-lang="en" class="ml-2">Logic Phase</span><span data-lang="fi" class="ml-2">Logiikkavaihe</span>
+                    </button>
+                    <button onclick="closeModal()" class="skeuo-button w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl">&times;</button>
+                </div>
+            </div>
+            <div id="three-canvas" class="flex-grow bg-black relative">
+                <div class="absolute top-6 left-6 p-4 skeuo-panel bg-slate-900/90 pointer-events-none z-10 border border-slate-800 border-l-4 border-l-emerald-500">
+                    <p id="three-status" class="text-white font-medium uppercase tracking-wider text-xs w-64 leading-relaxed">
+                        System Ready
+                    </p>
+                </div>
+                <!-- Optional Embedded Background Image for extra flair -->
+                <img src="schema_evolution.png" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" />
+            </div>
+            <div class="p-6 bg-slate-900 border-t border-slate-800 flex justify-center items-center gap-6">
+                <button onclick="setThreeStep(0)" id="tbtn0" class="skeuo-button px-8 py-4 text-white font-black rounded-lg border-2 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.2)]">Step 1</button>
+                <button onclick="setThreeStep(1)" id="tbtn1" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 2</button>
+                <button onclick="setThreeStep(2)" id="tbtn2" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 3</button>
+                <button onclick="setThreeStep(3)" id="tbtn3" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 4</button>
+                <button onclick="setThreeStep(4)" id="tbtn4" class="skeuo-button px-8 py-4 text-slate-500 font-black rounded-lg border border-slate-700">Step 5</button>
             </div>
         </div>
     </div>
@@ -244,8 +305,29 @@
         const savedLang = localStorage.getItem('preferred-lang') || 'en';
         setLanguage(savedLang);
 
-        function openModal() { document.getElementById('modal-overlay').classList.remove('hidden'); }
-        function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+        function openCssModal() { 
+            document.getElementById('css-modal-overlay').classList.remove('hidden'); 
+            setCssStep(0);
+        }
+        function closeCssModal() { document.getElementById('css-modal-overlay').classList.add('hidden'); }
+        
+        function openModal() { 
+            document.getElementById('css-modal-overlay').classList.add('hidden');
+            document.getElementById('modal-overlay').classList.remove('hidden'); 
+            setThreeStep(0);
+        }
+        function closeModal() { 
+            document.getElementById('modal-overlay').classList.add('hidden'); 
+            document.getElementById('css-modal-overlay').classList.add('hidden'); 
+        }
+        function transitionToThree() {
+            closeCssModal();
+            openModal();
+        }
+        function backToCss() {
+            closeModal();
+            openCssModal();
+        }
 
         // CSS Animation Controller
         const statusEl = document.getElementById('css-status');
@@ -259,40 +341,47 @@
             { text_en: "Legacy: Valid Structure", text_fi: "Vanha muoto: Toimii vielä", action: () => {
                 oldSlot.classList.remove('hidden'); newSlots.classList.add('hidden');
                 oldBlock.classList.remove('hidden'); newBlocks.classList.add('hidden');
-                container.style.transform = 'translateX(0)';
+                container.style.transform = 'translateX(400px)';
             }},
             { text_en: "System Upgrade: New Schema Required", text_fi: "Päivitys: Uusi skeema vaaditaan", action: () => {
-                container.style.transform = 'translateX(300px)';
-                setTimeout(() => {
-                    oldSlot.classList.add('hidden'); newSlots.classList.remove('hidden');
-                    newSlots.classList.add('flex');
-                }, 500);
+                container.style.transform = 'translateX(200px)';
+                oldSlot.classList.add('hidden'); newSlots.classList.remove('hidden');
+                newSlots.classList.add('flex');
             }},
             { text_en: "Error: Schema Mismatch!", text_fi: "Virhe: Skeemaristiriita!", action: () => {
-                container.style.transform = 'translateX(60px)';
-                setTimeout(() => container.classList.add('animate-shake'), 1000);
+                container.style.transform = 'translateX(80px)';
+                setTimeout(() => container.classList.add('animate-shake'), 300);
             }},
             { text_en: "Migrating Record...", text_fi: "Muunnetaan tietoa...", action: () => {
                 container.classList.remove('animate-shake');
-                container.style.transform = 'translateX(200px)';
+                container.style.transform = 'translateX(150px)';
                 setTimeout(() => {
                     oldBlock.classList.add('hidden'); newBlocks.classList.remove('hidden');
                     newBlocks.classList.add('flex');
-                }, 500);
+                }, 300);
             }},
             { text_en: "Success: Optimized Delivery", text_fi: "Valmis: Optimoitu muoto", action: () => {
-                container.style.transform = 'translateX(-300px)';
+                container.style.transform = 'translateX(-400px)';
             }}
         ];
 
-        let currState = 0;
-        setInterval(() => {
-            const s = states[currState];
+        function setCssStep(stepIndex) {
+            container.classList.remove('animate-shake');
+            for(let i=0; i<5; i++) {
+                const btn = document.getElementById('cbtn'+i);
+                if(i === stepIndex) {
+                    btn.classList.add('text-white', 'border-2', 'border-sky-500');
+                    btn.classList.remove('text-slate-400', 'border', 'border-slate-700');
+                } else {
+                    btn.classList.remove('text-white', 'border-2', 'border-sky-500');
+                    btn.classList.add('text-slate-400', 'border', 'border-slate-700');
+                }
+            }
+            const s = states[stepIndex];
             const lang = localStorage.getItem('preferred-lang') || 'en';
             statusEl.innerText = s[`text_${lang}`];
             s.action();
-            currState = (currState + 1) % states.length;
-        }, 3000);
+        }
     </script>
 
     <script type="module">
@@ -333,27 +422,95 @@
 
         const oldMat = new THREE.MeshStandardMaterial({color: 0xf97316});
         const newMat = new THREE.MeshStandardMaterial({color: 0x10b981});
-        const wallMat = new THREE.MeshStandardMaterial({color: 0x334155, metalness: 0.8});
+        const wallMat = new THREE.MeshStandardMaterial({color: 0x334155, metalness: 0.8, opacity: 0.5, transparent: true});
 
+        const wallGroup = new THREE.Group();
         const wall = new THREE.Mesh(new THREE.BoxGeometry(1, 6, 12), wallMat);
         wall.castShadow = true;
-        scene.add(wall);
+        wallGroup.add(wall);
+        scene.add(wallGroup);
+        wallGroup.visible = false;
 
         const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 3), oldMat);
         bigBox.castShadow = true;
         scene.add(bigBox);
+        bigBox.position.x = 10;
 
         const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
         const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2, 1.4), newMat);
-        s1.visible = s2.visible = false;
         scene.add(s1, s2);
+        s1.visible = s2.visible = false;
 
-        let t = 0;
+        window.setThreeStep = function(stepIndex) {
+            for(let i=0; i<5; i++) {
+                const btn = document.getElementById('tbtn'+i);
+                if(i === stepIndex) {
+                    btn.classList.add('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
+                    btn.classList.remove('text-slate-500', 'border', 'border-slate-700');
+                } else {
+                    btn.classList.remove('text-white', 'border-2', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.2)]');
+                    btn.classList.add('text-slate-500', 'border', 'border-slate-700');
+                }
+            }
+
+            const status = document.getElementById('three-status');
+            const lang = localStorage.getItem('preferred-lang') || 'en';
+
+            if(stepIndex === 0) {
+                status.innerText = lang === 'en' ? "1. Object instantiated" : "1. Objekti luotu";
+                wallGroup.visible = false;
+                bigBox.visible = true;
+                bigBox.position.x = 8;
+                s1.visible = s2.visible = false;
+            } 
+            else if(stepIndex === 1) {
+                status.innerText = lang === 'en' ? "2. New restrictions applied" : "2. Uudet rajoitteet asetettu";
+                wallGroup.visible = true;
+                bigBox.visible = true;
+                bigBox.position.x = 6;
+                s1.visible = s2.visible = false;
+            }
+            else if(stepIndex === 2) {
+                status.innerText = lang === 'en' ? "3. Collision: Payload too large for socket" : "3. Virhe: Paketti liian suuri";
+                wallGroup.visible = true;
+                bigBox.visible = true;
+                bigBox.position.x = 2; // Hits wall
+                s1.visible = s2.visible = false;
+            }
+            else if(stepIndex === 3) {
+                status.innerText = lang === 'en' ? "4. Payload refactored into segments" : "4. Paketti jaettu pienempiin osiin";
+                wallGroup.visible = true;
+                bigBox.visible = false;
+                s1.visible = s2.visible = true;
+                s1.position.set(3, 0, -0.8);
+                s2.position.set(3, 0, 0.8);
+            }
+            else if(stepIndex === 4) {
+                status.innerText = lang === 'en' ? "5. Transmission successful" : "5. Tiedonsiirto onnistunut";
+                wallGroup.visible = true;
+                bigBox.visible = false;
+                s1.visible = s2.visible = true;
+                s1.position.set(-6, 0, -0.8);
+                s2.position.set(-6, 0, 0.8);
+            }
+        }
+
+        // Initialize state
+        setThreeStep(0);
+
         function animate() {
             requestAnimationFrame(animate);
-            t += 0.01;
-            bigBox.position.x = Math.sin(t) * 10;
-            bigBox.rotation.y += 0.01;
+            // Gentle floating animations independently of steps
+            if(bigBox.visible) {
+                bigBox.rotation.y += 0.005;
+                bigBox.position.y = Math.sin(Date.now()*0.002)*0.2;
+            }
+            if(s1.visible) {
+                s1.rotation.y += 0.005;
+                s2.rotation.y += 0.005;
+                s1.position.y = Math.sin(Date.now()*0.002)*0.2;
+                s2.position.y = Math.cos(Date.now()*0.002)*0.2;
+            }
             renderer.render(scene, camera);
         }
         animate();
