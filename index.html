@@ -16,7 +16,7 @@
     <style>
         body { margin: 0; overflow-x: hidden; background-color: #0f172a; color: #f8fafc; }
         canvas { display: block; }
-        #canvas-container { position: relative; height: 60vh; width: 100%; border-bottom: 1px solid #1e293b; }
+        #canvas-container { position: relative; height: 65vh; width: 100%; border-bottom: 1px solid #1e293b; }
         .lang-fi [data-lang="en"] { display: none; }
         .lang-en [data-lang="fi"] { display: none; }
     </style>
@@ -36,7 +36,7 @@
                 <span>&rarr;</span>
             </a>
         </div>
-        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-4 rounded-lg border border-slate-700 backdrop-blur-sm">
+        <div class="absolute top-4 left-4 z-10 bg-slate-900/80 p-4 rounded-lg border border-slate-700 backdrop-blur-sm pointer-events-none">
             <h1 class="text-xl font-bold text-sky-400">
                 <span data-lang="en">Schema Evolution in Motion</span>
                 <span data-lang="fi">Tietomallin muodonmuutos</span>
@@ -50,7 +50,7 @@
                 <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> <span data-lang="en">Migrated</span><span data-lang="fi">Nykyaikaistettu</span></span>
             </div>
         </div>
-        <div id="three-canvas"></div>
+        <div id="three-canvas" class="w-full h-full"></div>
     </div>
 
     <!-- Content Section -->
@@ -212,16 +212,13 @@
         // Scene Setup
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x0f172a);
-        
         const container = document.getElementById('three-canvas');
-        const width = container.clientWidth || window.innerWidth;
-        const height = container.clientHeight || (window.innerHeight * 0.6);
-        
-        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-        camera.position.set(0, 5, 15);
+        const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.set(10, 8, 15);
+        camera.lookAt(0, 0, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setSize(width, height);
+        renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
         container.appendChild(renderer.domElement);
 
@@ -230,99 +227,168 @@
         controls.enableZoom = false;
         controls.enablePan = false;
 
-        // Lights
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-        scene.add(ambientLight);
+        // Lighting
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        dirLight.position.set(5, 10, 5);
+        scene.add(dirLight);
 
-        const pointLight = new THREE.PointLight(0x38bdf8, 2, 100);
-        pointLight.position.set(10, 10, 10);
-        scene.add(pointLight);
+        // Materials
+        const oldMat = new THREE.MeshStandardMaterial({ color: 0xf97316 }); // Orange
+        const newMat = new THREE.MeshStandardMaterial({ color: 0x10b981 }); // Green
+        const slotMat = new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.5 });
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
 
-        const gridHelper = new THREE.GridHelper(20, 20, 0x334155, 0x1e293b);
-        scene.add(gridHelper);
+        // Wall with Slots
+        const wallGroup = new THREE.Group();
+        scene.add(wallGroup);
 
-        // Geometries
-        const sphereGeo = new THREE.SphereGeometry(0.5, 32, 32);
-        const cubeGeo = new THREE.BoxGeometry(0.6, 0.6, 0.6);
-        
-        const legacyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 0.2 });
-        const targetMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.2 });
+        const wallBase = new THREE.Mesh(new THREE.BoxGeometry(0.5, 6, 10), wallMat);
+        wallBase.position.x = 0;
+        wallGroup.add(wallBase);
 
-        const records = [];
-        const numRecords = 40;
+        // Slots
+        const oldSlot = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 3.2), slotMat);
+        oldSlot.position.set(0, 0, 0);
+        wallGroup.add(oldSlot);
 
-        // Create initial legacy records
-        for (let i = 0; i < numRecords; i++) {
-            const mesh = new THREE.Mesh(sphereGeo, legacyMat.clone());
-            resetRecord(mesh);
-            // Stagger entry
-            mesh.position.x = -15 - (Math.random() * 20);
-            scene.add(mesh);
-            records.push({
-                mesh: mesh,
-                state: 'legacy', // 'legacy', 'transforming', 'migrated'
-                speed: 0.05 + Math.random() * 0.1
-            });
+        const newSlot1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 1.5), slotMat);
+        newSlot1.position.set(0, 0, -1);
+        newSlot1.visible = false;
+        wallGroup.add(newSlot1);
+
+        const newSlot2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 1.5), slotMat);
+        newSlot2.position.set(0, 0, 1);
+        newSlot2.visible = false;
+        wallGroup.add(newSlot2);
+
+        // Labels for Slots
+        function createLabel(text, size = 0.5) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 256;
+            canvas.height = 64;
+            ctx.fillStyle = 'white';
+            ctx.font = 'Bold 40px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(text, 128, 45);
+            const tex = new THREE.CanvasTexture(canvas);
+            const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+            const geo = new THREE.PlaneGeometry(2, 0.5);
+            return new THREE.Mesh(geo, mat);
         }
 
-        function resetRecord(mesh) {
-            mesh.position.x = -15;
-            mesh.position.y = 0.5;
-            mesh.position.z = (Math.random() - 0.5) * 10;
-            mesh.geometry = sphereGeo;
-            mesh.material.color.set(0xf97316);
-            mesh.material.emissive.set(0xf97316);
-            mesh.scale.set(1, 1, 1);
-        }
+        const labelOld = createLabel("NAME");
+        labelOld.position.set(0.3, 1.5, 0);
+        labelOld.rotation.y = Math.PI / 2;
+        wallGroup.add(labelOld);
 
-        // Migration Gate Visual
-        const gateGeo = new THREE.BoxGeometry(0.2, 4, 12);
-        const gateMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, wireframe: true });
-        const gate = new THREE.Mesh(gateGeo, gateMat);
-        gate.position.x = 0;
-        gate.position.y = 2;
-        scene.add(gate);
+        const labelFirst = createLabel("FIRST");
+        labelFirst.position.set(0.3, 1.5, -1);
+        labelFirst.rotation.y = Math.PI / 2;
+        labelFirst.visible = false;
+        wallGroup.add(labelFirst);
+
+        const labelLast = createLabel("LAST");
+        labelLast.position.set(0.3, 1.5, 1);
+        labelLast.rotation.y = Math.PI / 2;
+        labelLast.visible = false;
+        wallGroup.add(labelLast);
+
+        // The Data (Big Box)
+        const bigBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 3), oldMat);
+        bigBox.position.set(8, 0, 0);
+        scene.add(bigBox);
+
+        // Small Boxes
+        const smallBox1 = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 1.4), newMat);
+        smallBox1.position.set(8, 0, -1);
+        smallBox1.visible = false;
+        scene.add(smallBox1);
+
+        const smallBox2 = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 1.4), newMat);
+        smallBox2.position.set(8, 0, 1);
+        smallBox2.visible = false;
+        scene.add(smallBox2);
+
+        // State Machine
+        let state = 'old-fit'; // old-fit, change-slots, mismatch, split, new-fit
+        let timer = 0;
 
         function animate() {
             requestAnimationFrame(animate);
+            timer += 0.01;
 
-            records.forEach(record => {
-                const mesh = record.mesh;
-                mesh.position.x += record.speed;
-
-                // Simple rotation
-                mesh.rotation.y += 0.02;
-
-                // Transition Logic at Gate (x = 0)
-                if (mesh.position.x > -1 && mesh.position.x < 1 && record.state === 'legacy') {
-                    record.state = 'transforming';
-                    mesh.material.color.set(0x38bdf8); // Blue glow during transition
+            if (state === 'old-fit') {
+                bigBox.position.x -= 0.05;
+                if (bigBox.position.x < -4) {
+                    state = 'change-slots';
+                    timer = 0;
                 }
-
-                if (mesh.position.x > 0 && record.state === 'transforming') {
-                    record.state = 'migrated';
-                    mesh.geometry = cubeGeo; // Change shape
-                    mesh.material.color.set(0x10b981); // Green for migrated
-                    mesh.material.emissive.set(0x10b981);
+            } else if (state === 'change-slots') {
+                // Reset big box
+                bigBox.position.x = 8;
+                bigBox.visible = true;
+                // Swap slots
+                oldSlot.visible = false;
+                labelOld.visible = false;
+                newSlot1.visible = true;
+                newSlot2.visible = true;
+                labelFirst.visible = true;
+                labelLast.visible = true;
+                state = 'mismatch';
+            } else if (state === 'mismatch') {
+                bigBox.position.x -= 0.05;
+                // Hit the wall
+                if (bigBox.position.x < 1.5) {
+                    bigBox.position.x = 1.5;
+                    // Shake
+                    bigBox.position.z = Math.sin(timer * 50) * 0.1;
+                    if (timer > 2) {
+                        state = 'split';
+                        timer = 0;
+                    }
                 }
-
-                // Recycle records
-                if (mesh.position.x > 15) {
-                    record.state = 'legacy';
-                    resetRecord(mesh);
+            } else if (state === 'split') {
+                bigBox.visible = false;
+                smallBox1.visible = true;
+                smallBox2.visible = true;
+                smallBox1.position.x = bigBox.position.x;
+                smallBox2.position.x = bigBox.position.x;
+                state = 'new-fit';
+            } else if (state === 'new-fit') {
+                smallBox1.position.x -= 0.05;
+                smallBox2.position.x -= 0.05;
+                if (smallBox1.position.x < -4) {
+                    // Loop back
+                    state = 'reset';
+                    timer = 0;
                 }
-            });
+            } else if (state === 'reset') {
+                if (timer > 1) {
+                    oldSlot.visible = true;
+                    labelOld.visible = true;
+                    newSlot1.visible = false;
+                    newSlot2.visible = false;
+                    labelFirst.visible = false;
+                    labelLast.visible = false;
+                    bigBox.visible = true;
+                    bigBox.position.set(8, 0, 0);
+                    smallBox1.visible = false;
+                    smallBox2.visible = false;
+                    state = 'old-fit';
+                    timer = 0;
+                }
+            }
 
             controls.update();
             renderer.render(scene, camera);
         }
 
         window.addEventListener('resize', () => {
-            const w = container.clientWidth;
-            const h = container.clientHeight;
-            camera.aspect = w / h;
+            camera.aspect = container.clientWidth / container.clientHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
+            renderer.setSize(container.clientWidth, container.clientHeight);
         });
 
         animate();
